@@ -1,0 +1,559 @@
+﻿@page "/home-login"
+@using Yakir_Project
+
+<PageTitle>Sign Up - Yad2 Pokémon Card</PageTitle>
+
+<div class="auth-page">
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">⚡</span>
+            Yad2 <span>Pokémon Card</span>
+        </div>
+        <span class="top-note">The Collector's Marketplace</span>
+    </header>
+
+    <main class="auth-layout">
+
+        <!-- Left side -->
+        <section class="showcase">
+
+            <div class="tag">COLLECT • TRADE • DISCOVER</div>
+
+            <h1>
+                Your next
+                <span>legendary card</span>
+                awaits.
+            </h1>
+
+            <p>
+                Join the ultimate marketplace for Pokémon
+                card collectors. Find rare cards, discover
+                new collections and start trading today.
+            </p>
+
+            <div class="card-scene">
+                <div class="pokemon-card card-back">
+                    <div class="back-circle"></div>
+                </div>
+
+                <div class="pokemon-card card-front">
+                    <div class="card-top">
+                        <span>RARE CARD</span>
+                        <span>HP 120</span>
+                    </div>
+
+                    <div class="card-art">⚡</div>
+
+                    <div class="card-info">
+                        <strong>Electric Legend</strong>
+                        <span>Collector Edition</span>
+                    </div>
+
+                    <div class="card-bottom">
+                        ★ ★ ★ ★ ★
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-bottom">
+                <span>✦ Discover rare cards</span>
+                <span>✦ Join collectors</span>
+            </div>
+
+        </section>
+
+        <!-- Right side -->
+        <section class="form-section">
+
+            <div class="form-heading">
+                <div class="welcome-badge">WELCOME!</div>
+                <h2>Create an Account</h2>
+                <p>Enter your details to get started.</p>
+            </div>
+
+            <form @onsubmit="Register"
+                  @onsubmit:preventDefault="true">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input id="username"
+                           type="text"
+                           @bind="customer_Name"
+                           placeholder="Enter your name"
+                           autocomplete="username"
+                           required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input id="email"
+                           type="email"
+                           @bind="customerEmail"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password"
+                           type="password"
+                           @bind="customerPassword"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           required />
+                </div>
+
+                <button class="signup-button"
+                        type="submit"
+                        disabled="@isSubmitting">
+                    @(isSubmitting ? "Creating account..." : "Create my account")
+                </button>
+
+            </form>
+
+            @if (message != "")
+            {
+                <div class="status @(registered ? "success" : "error")"
+                     role="status">
+                    @message
+                </div>
+            }
+
+            <div class="form-footer">
+                <span>⚡</span>
+                Start your Pokémon collecting journey!
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        © 2026 Yad2 Pokémon Card. Made for collectors.
+    </footer>
+
+</div>
+
+@code {
+    private string customer_Name = "";
+    private string customerEmail = "";
+    private string customerPassword = "";
+
+    private bool registered = false;
+    private bool isSubmitting = false;
+    private string message = "";
+
+    private async Task Register()
+    {
+        if (isSubmitting)
+            return;
+
+        isSubmitting = true;
+        registered = false;
+        message = "";
+
+        try
+        {
+            Customer c = new Customer();
+
+            c.customerName = customer_Name;
+            c.customerEmail = customerEmail;
+            c.customerPassword = customerPassword;
+
+            await c.INSERT();
+
+            if (c.msg == "Customer Inserted Successfully")
+            {
+                registered = true;
+                message = "Account created successfully! Welcome " + customer_Name + "!";
+            }
+            else
+            {
+                message = "Registration failed. Please try again.";
+            }
+        }
+        catch (Exception)
+        {
+            message = "Something went wrong. Please try again.";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .auth-page {
+        min-height: 100vh;
+        padding: 24px;
+        background: #eef2fb;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #162345;
+    }
+
+    .topbar {
+        max-width: 1150px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 5px 25px;
+    }
+
+    .brand {
+        font-size: 21px;
+        font-weight: 800;
+        color: #14264d;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .brand span:not(.brand-icon) {
+            color: #4465d9;
+        }
+
+    .brand-icon {
+        background: #ffce3c;
+        border-radius: 12px;
+        padding: 8px;
+        margin-right: 6px;
+    }
+
+    .top-note {
+        color: #7c879e;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .auth-layout {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        max-width: 1150px;
+        margin: auto;
+        min-height: 640px;
+        background: white;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 20px 65px rgba(30, 52, 100, 0.12);
+    }
+
+    .showcase {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #12295e, #0a1535);
+        padding: 55px 48px;
+        color: white;
+    }
+
+        .showcase::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            background: rgba(66, 112, 255, 0.18);
+            border-radius: 50%;
+            right: -180px;
+            top: 180px;
+        }
+
+    .tag {
+        display: inline-block;
+        padding: 9px 15px;
+        border-radius: 25px;
+        background: rgba(255, 207, 57, 0.13);
+        color: #ffdc6b;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .showcase h1 {
+        max-width: 430px;
+        font-size: 46px;
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin: 27px 0 17px;
+    }
+
+        .showcase h1 span {
+            display: block;
+            color: #ffcf3e;
+        }
+
+    .showcase p {
+        max-width: 400px;
+        color: #b6c5e5;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .card-scene {
+        position: relative;
+        height: 280px;
+        margin-top: 30px;
+    }
+
+    .pokemon-card {
+        position: absolute;
+        width: 185px;
+        height: 245px;
+        border-radius: 15px;
+        border: 7px solid #ffcf3e;
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-back {
+        left: 65px;
+        top: 15px;
+        transform: rotate(-17deg);
+        background: linear-gradient(140deg, #335fcb, #172c75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .back-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 15px solid white;
+        background: #e84b50;
+        box-shadow: 0 0 0 8px #1d397d;
+    }
+
+    .card-front {
+        left: 175px;
+        top: 8px;
+        transform: rotate(10deg);
+        background: linear-gradient(145deg, #ffef9c, #f7b82e);
+        color: #293251;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-top {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        font-size: 10px;
+    }
+
+    .card-art {
+        flex: 1;
+        margin: 10px 0;
+        border: 3px solid #f7d24f;
+        background: radial-gradient(circle, #fff7bd, #ef9f3d);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 65px;
+        border-radius: 6px;
+    }
+
+    .card-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 12px;
+    }
+
+        .card-info span {
+            font-size: 9px;
+            color: #72562a;
+        }
+
+    .card-bottom {
+        margin-top: 9px;
+        color: #a87b16;
+        font-size: 12px;
+        text-align: right;
+    }
+
+    .showcase-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        color: #aebfe8;
+        font-size: 12px;
+    }
+
+    .form-section {
+        padding: 65px 55px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .welcome-badge {
+        display: inline-block;
+        width: fit-content;
+        background: #fff2c7;
+        color: #a77b0e;
+        border-radius: 20px;
+        padding: 7px 13px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .form-heading h2 {
+        margin: 16px 0 8px;
+        font-size: 32px;
+        letter-spacing: -1px;
+        color: #142447;
+    }
+
+    .form-heading p {
+        margin-bottom: 34px;
+        color: #8490a7;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 23px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #344363;
+        }
+
+        .form-group input {
+            display: block;
+            width: 100%;
+            height: 50px;
+            border: 1px solid #e1e6f0;
+            background: #f7f9fd;
+            border-radius: 11px;
+            padding: 0 15px;
+            font-size: 14px;
+            color: #17294b;
+            outline: none;
+            transition: 0.2s;
+        }
+
+            .form-group input:focus {
+                border-color: #476ce5;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(71, 108, 229, 0.1);
+            }
+
+            .form-group input::placeholder {
+                color: #a5aec0;
+            }
+
+    .signup-button {
+        width: 100%;
+        height: 52px;
+        margin-top: 8px;
+        background: #ffcf3e;
+        border: none;
+        border-radius: 11px;
+        color: #172448;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .signup-button:hover {
+            background: #f2bd17;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(240, 180, 24, 0.2);
+        }
+
+        .signup-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+    .status {
+        margin-top: 18px;
+        padding: 13px;
+        border-radius: 10px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .success {
+        background: #e1f8e8;
+        color: #16743d;
+    }
+
+    .error {
+        background: #ffeded;
+        color: #c33c3c;
+    }
+
+    .form-footer {
+        margin-top: 35px;
+        padding-top: 22px;
+        border-top: 1px solid #eef0f5;
+        text-align: center;
+        color: #8b95aa;
+        font-size: 12px;
+    }
+
+        .form-footer span {
+            color: #f3b91c;
+            margin-right: 5px;
+        }
+
+    .page-footer {
+        max-width: 1150px;
+        margin: 25px auto 0;
+        color: #99a4b9;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    @@media (max-width: 800px) {
+        .auth-page {
+            padding: 12px;
+        }
+
+        .top-note {
+            display: none;
+        }
+
+        .auth-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .showcase {
+            padding: 35px 28px;
+        }
+
+            .showcase h1 {
+                font-size: 33px;
+            }
+
+        .card-scene {
+            display: none;
+        }
+
+        .showcase-bottom {
+            margin-top: 25px;
+        }
+
+        .form-section {
+            padding: 40px 28px;
+        }
+
+        .form-heading h2 {
+            font-size: 27px;
+        }
+    }
+</style>
