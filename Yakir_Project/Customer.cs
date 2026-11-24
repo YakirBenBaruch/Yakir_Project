@@ -11,8 +11,7 @@ namespace Yakir_Project
 
         public string msg = "";
 
-        private string connectionString =
-            "server=localhost;user id=root;password=josh17rog;database=yakir_p";
+        private string connectionString = "server=localhost;user id=root;password=josh17rog;database=yakir_p";
 
         public async Task INSERT()
         {
@@ -31,9 +30,13 @@ namespace Yakir_Project
                 int x = await cmd.ExecuteNonQueryAsync();
 
                 if (x > 0)
+                {
                     msg = "Customer Inserted Successfully";
+                }
                 else
+                {
                     msg = "Data Not Inserted";
+                }
             }
 
             catch (Exception ex)
@@ -60,10 +63,16 @@ namespace Yakir_Project
                 int x = await cmd.ExecuteNonQueryAsync();
 
                 if (x > 0)
+                {
                     msg = "Customer Updated Successfully";
+                }
+
                 else
+                {
                     msg = "Customer Not Updated";
+                }
             }
+
             catch (Exception ex)
             {
                 msg = ex.Message;
@@ -85,49 +94,20 @@ namespace Yakir_Project
                 int x = await cmd.ExecuteNonQueryAsync();
 
                 if (x > 0)
-                    msg = "Customer Deleted Successfully";
-                else
-                    msg = "Customer Not Deleted";
-            }
-            catch (Exception ex)
-            {
-                msg = ex.Message;
-            }
-        }
-
-        public async Task<List<Customer>> GetAll()
-        {
-            List<Customer> list = new List<Customer>();
-
-            try
-            {
-                using MySqlConnection con = new MySqlConnection(connectionString);
-                await con.OpenAsync();
-
-                string sql = "SELECT customer_Id, customer_Name, customer_Email, customer_Password FROM customer";
-
-                using MySqlCommand cmd = new MySqlCommand(sql, con);
-                using var reader = await cmd.ExecuteReaderAsync();
-
-                while (await reader.ReadAsync())
                 {
-                    Customer c = new Customer();
-                    c.customerId = reader.GetInt32(0);
-                    c.customerName = reader.GetString(1);
-                    c.customerEmail = reader.GetString(2);
-                    c.customerPassword = reader.GetString(3);
-
-                    list.Add(c);
+                    msg = "Customer Deleted Successfully";
                 }
 
-                msg = "Customers Loaded Successfully";
+                else
+                {
+                    msg = "Customer Not Deleted";
+                }
             }
+
             catch (Exception ex)
             {
                 msg = ex.Message;
             }
-
-            return list;
         }
     }
 }

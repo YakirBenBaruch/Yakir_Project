@@ -1,4 +1,4 @@
-﻿@page "/home-login"
+﻿@page "/"
 @using Yakir_Project
 
 <PageTitle>Sign Up - Yad2 Pokémon Card</PageTitle>
@@ -15,7 +15,6 @@
 
     <main class="auth-layout">
 
-        <!-- Left side -->
         <section class="showcase">
 
             <div class="tag">COLLECT • TRADE • DISCOVER</div>
@@ -63,7 +62,6 @@
 
         </section>
 
-        <!-- Right side -->
         <section class="form-section">
 
             <div class="form-heading">
@@ -88,7 +86,7 @@
                 <div class="form-group">
                     <label for="email">Email Address</label>
                     <input id="email"
-                           type="email"
+                           type="text"
                            @bind="customerEmail"
                            placeholder="Enter your email"
                            autocomplete="email"
@@ -108,17 +106,28 @@
                 <button class="signup-button"
                         type="submit"
                         disabled="@isSubmitting">
-                    @(isSubmitting ? "Creating account..." : "Create my account")
+                    @if (isSubmitting == true)
+                    {
+                        <span>Creating account...</span>
+                    }
+                    else
+                    {
+                        <span>Create my account</span>
+                    }
                 </button>
 
             </form>
 
             @if (message != "")
             {
-                <div class="status @(registered ? "success" : "error")"
-                     role="status">
-                    @message
-                </div>
+                if (registered == true)
+                {
+                    <div class="status success" role="status">@message</div>
+                }
+                else
+                {
+                    <div class="status error" role="status">@message</div>
+                }
             }
 
             <div class="form-footer">
@@ -136,7 +145,8 @@
 
 </div>
 
-@code {
+@code
+{
     private string customer_Name = "";
     private string customerEmail = "";
     private string customerPassword = "";
@@ -174,14 +184,13 @@
                 message = "Registration failed. Please try again.";
             }
         }
+
         catch (Exception)
         {
             message = "Something went wrong. Please try again.";
         }
-        finally
-        {
-            isSubmitting = false;
-        }
+
+        isSubmitting = false;
     }
 }
 
