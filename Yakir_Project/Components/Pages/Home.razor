@@ -1,0 +1,896 @@
+﻿@page "/HomePage"
+@using Yakir_Project
+
+<PageTitle>Pokémon Marketplace</PageTitle>
+
+<div class="market-page">
+
+    <div class="pokemon-decoration">
+
+        <img class="floating-card card-one"
+             src="https://images.pokemontcg.io/base1/58.png" />
+
+        <img class="floating-card card-two"
+             src="https://images.pokemontcg.io/base1/4.png" />
+
+        <img class="floating-card card-three"
+             src="https://images.pokemontcg.io/base1/2.png" />
+
+        <img class="floating-card card-four"
+             src="https://images.pokemontcg.io/base1/10.png" />
+
+        <img class="pokemon-character pikachu"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" />
+
+        <img class="pokemon-character charizard"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" />
+
+        <img class="pokemon-character bulbasaur"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" />
+
+        <img class="pokemon-character squirtle"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" />
+
+        <div class="pokeball ball-one"></div>
+
+        <div class="pokeball ball-two"></div>
+
+    </div>
+
+    <!-- Header -->
+
+    <header class="market-header">
+
+        <div class="brand">
+
+            <span class="brand-icon">⚡</span>
+
+            Yad2 <span>Pokémon Card</span>
+
+        </div>
+
+        <span class="header-note">
+            The Collector's Marketplace
+        </span>
+
+    </header>
+
+    <!-- Main Title -->
+
+    <section class="hero">
+
+        <div class="tag">
+            COLLECT • TRADE • DISCOVER
+        </div>
+
+        <h1>
+            Welcome to the
+            <span>Pokémon Marketplace</span>
+        </h1>
+
+        <p>
+            Build your legendary collection.
+            Add, update and manage your Pokémon cards.
+        </p>
+
+        <div class="hero-pokemon">
+
+            <img class="hero-pikachu"
+                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" />
+
+            <img class="hero-charizard"
+                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" />
+
+        </div>
+
+    </section>
+
+    <div class="section-heading">
+
+        <h2>Manage your collection</h2>
+
+        <p>Choose an action and build your Pokémon collection.</p>
+
+    </div>
+
+    <div class="operations">
+
+        <!-- INSERT -->
+
+        <section class="operation-card add-card">
+
+            <img class="card-mascot"
+                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" />
+
+            <div class="operation-icon add-icon">＋</div>
+
+            <h2>Add Pokémon</h2>
+
+            <p>Add a new Pokémon to your collection.</p>
+
+            <label>Pokémon Name</label>
+
+            <input type="text"
+                   @bind="addPokemon.pokemonName"
+                   placeholder="Example: Pikachu" />
+
+            <label>Pokémon Type</label>
+
+            <input type="text"
+                   @bind="addPokemon.pokemonType"
+                   placeholder="Example: Electric" />
+
+            <label>Pokémon Color</label>
+
+            <input type="text"
+                   @bind="addPokemon.pokemonColor"
+                   placeholder="Example: Yellow" />
+
+            <label>Customer ID</label>
+
+            <input type="number"
+                   @bind="addPokemon.customerId" />
+
+            <button class="action-button add-button"
+                    @onclick="HandleInsert"
+                    disabled="@isSubmitting">
+
+                Add Pokémon
+
+            </button>
+
+            @if (addPokemon.msg != "")
+            {
+                <div class="message-box">
+                    @addPokemon.msg
+                </div>
+            }
+
+        </section>
+
+        <!-- UPDATE -->
+
+        <section class="operation-card update-card">
+
+            <img class="card-mascot"
+                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" />
+
+            <div class="operation-icon update-icon">✎</div>
+
+            <h2>Update Pokémon</h2>
+
+            <p>Change the details of an existing Pokémon.</p>
+
+            <label>Pokémon ID</label>
+
+            <input type="number"
+                   @bind="updatePokemon.pokemonId" />
+
+            <label>New Name</label>
+
+            <input type="text"
+                   @bind="updatePokemon.pokemonName"
+                   placeholder="Enter new name" />
+
+            <label>New Type</label>
+
+            <input type="text"
+                   @bind="updatePokemon.pokemonType"
+                   placeholder="Enter new type" />
+
+            <label>New Color</label>
+
+            <input type="text"
+                   @bind="updatePokemon.pokemonColor"
+                   placeholder="Enter new color" />
+
+            <label>Customer ID</label>
+
+            <input type="number"
+                   @bind="updatePokemon.customerId" />
+
+            <button class="action-button update-button"
+                    @onclick="HandleUpdate"
+                    disabled="@isSubmitting">
+
+                Update Pokémon
+
+            </button>
+
+            @if (updatePokemon.msg != "")
+            {
+                <div class="message-box">
+                    @updatePokemon.msg
+                </div>
+            }
+
+        </section>
+
+        <!-- DELETE -->
+
+        <section class="operation-card delete-card">
+
+            <img class="card-mascot"
+                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" />
+
+            <div class="operation-icon delete-icon">✕</div>
+
+            <h2>Delete Pokémon</h2>
+
+            <p>Remove a Pokémon from your collection.</p>
+
+            <label>Pokémon ID</label>
+
+            <input type="number"
+                   @bind="deletePokemon.pokemonId" />
+
+            <div class="delete-warning">
+
+                ⚠ This action will permanently remove
+                the Pokémon from your collection.
+
+            </div>
+
+            <button class="action-button delete-button"
+                    @onclick="HandleDelete"
+                    disabled="@isSubmitting">
+
+                Delete Pokémon
+
+            </button>
+
+            @if (deletePokemon.msg != "")
+            {
+                <div class="message-box">
+                    @deletePokemon.msg
+                </div>
+            }
+
+        </section>
+
+    </div>
+
+    <footer class="market-footer">
+
+        ⚡ © 2026 Yad2 Pokémon Card. Made for collectors.
+
+    </footer>
+
+</div>
+
+@code
+{
+    private Pokemon addPokemon = new Pokemon();
+    private Pokemon updatePokemon = new Pokemon();
+    private Pokemon deletePokemon = new Pokemon();
+
+    private bool isSubmitting = false;
+
+    private async Task HandleInsert()
+    {
+        isSubmitting = true;
+
+        addPokemon.msg = "";
+
+        await addPokemon.INSERT();
+
+        isSubmitting = false;
+    }
+
+    private async Task HandleUpdate()
+    {
+        isSubmitting = true;
+
+        updatePokemon.msg = "";
+
+        await updatePokemon.UPDATE();
+
+        isSubmitting = false;
+    }
+
+    private async Task HandleDelete()
+    {
+        isSubmitting = true;
+
+        deletePokemon.msg = "";
+
+        await deletePokemon.DELETE();
+
+        isSubmitting = false;
+    }
+}
+
+<style>
+
+    .market-page * {
+        box-sizing: border-box;
+    }
+
+    .market-page {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 25px 110px;
+        background: radial-gradient(circle at center, #ffffff, #e0e7f8);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #162345;
+    }
+
+    /* HEADER */
+
+    .market-header {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0 25px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 23px;
+        font-weight: 800;
+        color: #14264d;
+    }
+
+        .brand span:not(.brand-icon) {
+            color: #4465d9;
+        }
+
+    .brand-icon {
+        background: #ffcf3e;
+        padding: 10px;
+        border-radius: 13px;
+    }
+
+    .header-note {
+        font-size: 13px;
+        color: #7c879e;
+    }
+
+    /* HERO */
+
+    .hero {
+        max-width: 1200px;
+        min-height: 290px;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+        z-index: 2;
+        background: linear-gradient(145deg, #12295e, #0a1535);
+        border-radius: 28px;
+        padding: 45px;
+        padding-right: 370px;
+        color: white;
+        box-shadow: 0 15px 35px rgba(20, 38, 77, 0.20);
+    }
+
+    .tag {
+        display: inline-block;
+        padding: 9px 15px;
+        border-radius: 20px;
+        background: rgba(255, 207, 57, 0.13);
+        color: #ffcf3e;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        font-weight: 800;
+        margin: 22px 0 15px;
+        position: relative;
+        z-index: 3;
+    }
+
+        .hero h1 span {
+            display: block;
+            color: #ffcf3e;
+        }
+
+    .hero p {
+        color: #b6c5e5;
+        font-size: 15px;
+        line-height: 1.8;
+        position: relative;
+        z-index: 3;
+    }
+
+    /* HERO CHARACTERS */
+
+    .hero-pokemon {
+        position: absolute;
+        right: 10px;
+        bottom: 0;
+        width: 360px;
+        height: 280px;
+    }
+
+    .hero-pikachu {
+        position: absolute;
+        width: 200px;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        animation: floating 4s ease-in-out infinite;
+    }
+
+    .hero-charizard {
+        position: absolute;
+        width: 280px;
+        bottom: 0;
+        right: -15px;
+        animation: floating 5s ease-in-out infinite;
+    }
+
+    /* SECTION HEADING */
+
+    .section-heading {
+        max-width: 1200px;
+        margin: 40px auto 30px;
+        position: relative;
+        z-index: 2;
+    }
+
+        .section-heading h2 {
+            font-size: 27px;
+            font-weight: 800;
+            color: #14264d;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            font-size: 14px;
+            color: #8490a7;
+        }
+
+    /* OPERATIONS */
+
+    .operations {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        align-items: start;
+        position: relative;
+        z-index: 2;
+    }
+
+    .operation-card {
+        background: white;
+        border-radius: 23px;
+        padding: 27px;
+        position: relative;
+        min-width: 0;
+        border: 1px solid #e3e8f2;
+        box-shadow: 0 10px 30px rgba(30, 52, 100, 0.10);
+        transition: 0.25s;
+    }
+
+        .operation-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(30, 52, 100, 0.16);
+        }
+
+    .add-card {
+        border-top: 5px solid #ffcf3e;
+    }
+
+    .update-card {
+        border-top: 5px solid #4465d9;
+    }
+
+    .delete-card {
+        border-top: 5px solid #dc4b4b;
+    }
+
+    /* CHARACTERS ON FORMS */
+
+    .card-mascot {
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        object-fit: contain;
+        right: 3px;
+        top: -50px;
+        pointer-events: none;
+        filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.12));
+    }
+
+    .operation-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 29px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .add-icon {
+        background: #fff2c7;
+        color: #b78a10;
+    }
+
+    .update-icon {
+        background: #e7edff;
+        color: #4465d9;
+    }
+
+    .delete-icon {
+        background: #ffeded;
+        color: #d94b4b;
+    }
+
+    .operation-card h2 {
+        font-size: 23px;
+        font-weight: 800;
+        color: #142447;
+        margin-bottom: 8px;
+    }
+
+    .operation-card p {
+        color: #8490a7;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .operation-card label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #344363;
+        margin-bottom: 8px;
+    }
+
+    .operation-card input {
+        display: block;
+        width: 100%;
+        height: 47px;
+        margin-bottom: 18px;
+        padding: 0 14px;
+        border: 1px solid #e1e6f0;
+        border-radius: 10px;
+        background: #f7f9fd;
+        color: #17294b;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+        .operation-card input:focus {
+            border-color: #476ce5;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(71, 108, 229, 0.1);
+        }
+
+        .operation-card input::placeholder {
+            color: #a5aec0;
+        }
+
+    /* BUTTONS */
+
+    .action-button {
+        width: 100%;
+        height: 48px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+        }
+
+    .add-button {
+        background: #ffcf3e;
+        color: #172448;
+    }
+
+        .add-button:hover {
+            background: #f2bd17;
+        }
+
+    .update-button {
+        background: #4465d9;
+        color: white;
+    }
+
+        .update-button:hover {
+            background: #3452c0;
+        }
+
+    .delete-button {
+        background: #dc4b4b;
+        color: white;
+    }
+
+        .delete-button:hover {
+            background: #bf3434;
+        }
+
+    .action-button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+        transform: none;
+    }
+
+    .delete-warning {
+        background: #fff1f1;
+        border: 1px solid #ffdada;
+        border-radius: 10px;
+        padding: 15px;
+        color: #bf4545;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    /* BACKGROUND DECORATIONS */
+
+    .pokemon-decoration {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* FLOATING POKEMON CARDS */
+
+    .floating-card {
+        position: absolute;
+        width: 160px;
+        border-radius: 10px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-one {
+        top: 100px;
+        left: -70px;
+        transform: rotate(25deg);
+    }
+
+    .card-two {
+        top: 360px;
+        right: -65px;
+        transform: rotate(-25deg);
+    }
+
+    .card-three {
+        top: 650px;
+        left: -65px;
+        transform: rotate(18deg);
+    }
+
+    .card-four {
+        bottom: 65px;
+        right: -65px;
+        transform: rotate(-20deg);
+    }
+
+    /* SIDE CHARACTERS */
+
+    .pokemon-character {
+        position: absolute;
+        width: 170px;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.15));
+    }
+
+    .pikachu {
+        top: 330px;
+        left: -65px;
+        transform: rotate(20deg);
+    }
+
+    .charizard {
+        top: 90px;
+        right: -95px;
+        width: 230px;
+        transform: rotate(-15deg);
+    }
+
+    .bulbasaur {
+        bottom: 50px;
+        left: -65px;
+    }
+
+    .squirtle {
+        top: 650px;
+        right: -65px;
+        transform: rotate(-15deg);
+    }
+
+    /* POKEBALLS */
+
+    .pokeball {
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        border: 18px solid #172448;
+        border-radius: 50%;
+        background: linear-gradient( to bottom, #ed4545 0%, #ed4545 45%, #172448 45%, #172448 55%, white 55%, white 100% );
+        opacity: 0.07;
+    }
+
+        .pokeball::after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: white;
+            border: 18px solid #172448;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    .ball-one {
+        top: 300px;
+        left: -160px;
+        transform: rotate(-25deg);
+    }
+
+    .ball-two {
+        bottom: 0;
+        right: -160px;
+        transform: rotate(25deg);
+    }
+
+    /* MESSAGE */
+
+    .message-box {
+        max-width: 1200px;
+        margin: 25px auto;
+        background: white;
+        border-left: 5px solid #4465d9;
+        padding: 18px;
+        border-radius: 12px;
+        color: #14264d;
+        font-weight: 700;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* FOOTER */
+
+    .market-footer {
+        text-align: center;
+        color: #8490a7;
+        font-size: 12px;
+        margin-top: 40px;
+        padding-bottom: 15px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ANIMATION */
+
+    @@keyframes floating {
+
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-12px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @@media (max-width: 1200px) {
+
+        .market-page {
+            padding: 25px 60px;
+        }
+
+        .floating-card {
+            width: 115px;
+        }
+
+        .pokemon-character {
+            width: 120px;
+        }
+
+        .operations {
+            grid-template-columns: repeat(2, 1fr);
+            row-gap: 60px;
+        }
+    }
+
+    @@media (max-width: 900px) {
+
+        .market-page {
+            padding: 25px;
+        }
+
+        .pokemon-decoration {
+            display: none;
+        }
+
+        .hero {
+            padding-right: 260px;
+        }
+
+        .hero-pokemon {
+            width: 260px;
+        }
+
+        .hero-pikachu {
+            width: 140px;
+        }
+
+        .hero-charizard {
+            width: 200px;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+        }
+    }
+
+    @@media (max-width: 700px) {
+
+        .market-page {
+            padding: 15px;
+        }
+
+        .operations {
+            grid-template-columns: 1fr;
+            row-gap: 60px;
+        }
+
+        .hero {
+            padding: 25px;
+            padding-bottom: 210px;
+        }
+
+        .hero-pokemon {
+            height: 200px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+        }
+
+        .header-note {
+            display: none;
+        }
+
+        .brand {
+            font-size: 18px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+
+        .hero-pikachu,
+        .hero-charizard {
+            animation: none;
+        }
+    }
+
+</style>
