@@ -109,5 +109,48 @@ namespace Yakir_Project
                 msg = ex.Message;
             }
         }
+
+        public async Task<List<Customer>> GetCustomer()
+        {
+            List<Customer> customers = new List<Customer>();
+
+            try
+            {
+                MySqlConnection con = new MySqlConnection();
+                con.ConnectionString = connectionString;
+                await con.OpenAsync();
+
+                string sql = "SELECT customer_Id, customer_Name, customer_Email FROM customer";
+
+                MySqlCommand cmd = new MySqlCommand();
+                cmd.Connection = con;
+                cmd.CommandText = sql;
+
+                var reader = await cmd.ExecuteReaderAsync();
+
+                while (await reader.ReadAsync())
+                {
+                    Customer c = new Customer();
+
+                    c.customerId = reader.GetInt32(0);
+                    c.customerName = reader["customer_Name"].ToString();
+                    c.customerEmail = reader["customer_Email"].ToString();
+
+                    customers.Add(c);
+                }
+
+                reader.Close();
+                con.Close();
+
+                msg = "Customers Loaded Successfully";
+            }
+
+            catch (Exception ex)
+            {
+                msg = ex.Message;
+            }
+
+            return customers;
+        }
     }
 }

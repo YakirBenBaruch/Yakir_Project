@@ -32,12 +32,9 @@
              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" />
 
         <div class="pokeball ball-one"></div>
-
         <div class="pokeball ball-two"></div>
 
     </div>
-
-    <!-- Header -->
 
     <header class="market-header">
 
@@ -54,8 +51,6 @@
         </span>
 
     </header>
-
-    <!-- Main Title -->
 
     <section class="hero">
 
@@ -451,178 +446,271 @@
             color: #8490a7;
         }
 
-    /* OPERATIONS */
+    /* NEW OPERATIONS DESIGN */
 
     .operations {
         max-width: 1200px;
         margin: auto;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 22px;
-        align-items: start;
+        align-items: stretch;
         position: relative;
         z-index: 2;
     }
 
     .operation-card {
-        background: white;
-        border-radius: 23px;
-        padding: 27px;
         position: relative;
+        border-radius: 18px;
+        padding: 22px;
         min-width: 0;
-        border: 1px solid #e3e8f2;
-        box-shadow: 0 10px 30px rgba(30, 52, 100, 0.10);
+        border: 1px solid;
+        border-top-width: 4px;
+        display: flex;
+        flex-direction: column;
+        isolation: isolate;
         transition: 0.25s;
     }
 
         .operation-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgba(30, 52, 100, 0.16);
+            transform: translateY(-4px);
         }
 
+    /* GRASS TYPE CARD */
+
     .add-card {
-        border-top: 5px solid #ffcf3e;
+        background: linear-gradient( 145deg, #f3fbe9, #e2f2ce, #c8e5a9 );
+        border-color: #8bb76a;
+        box-shadow: 0 7px 0 #7da85f, 0 15px 25px rgba(65, 100, 50, 0.15);
     }
+
+    /* WATER TYPE CARD */
 
     .update-card {
-        border-top: 5px solid #4465d9;
+        background: linear-gradient( 145deg, #f0f8ff, #dfedff, #bfdcff );
+        border-color: #80b0e0;
+        box-shadow: 0 7px 0 #6598ce, 0 15px 25px rgba(50, 100, 160, 0.15);
     }
+
+    /* FIRE TYPE CARD */
 
     .delete-card {
-        border-top: 5px solid #dc4b4b;
+        background: linear-gradient( 145deg, #fff8ee, #ffead5, #ffd4b4 );
+        border-color: #e5a477;
+        box-shadow: 0 7px 0 #d58b60, 0 15px 25px rgba(180, 90, 40, 0.15);
     }
 
-    /* CHARACTERS ON FORMS */
+    /* INNER CARD FRAME */
+
+    .operation-card::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* DECORATIVE PATTERN */
+
+    .operation-card::after {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        right: 10px;
+        bottom: 65px;
+        border: 15px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    /* POKEMON CHARACTERS */
 
     .card-mascot {
         position: absolute;
-        width: 110px;
-        height: 110px;
+        width: 84px;
+        height: 84px;
         object-fit: contain;
-        right: 3px;
-        top: -50px;
+        right: 10px;
+        top: -30px;
         pointer-events: none;
-        filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.12));
+        filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.2));
     }
 
+    /* ICONS */
+
     .operation-icon {
-        width: 50px;
-        height: 50px;
-        border-radius: 14px;
+        width: 39px;
+        height: 39px;
+        border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 29px;
+        font-size: 24px;
         font-weight: bold;
-        margin-bottom: 20px;
+        margin-bottom: 13px;
+        color: white;
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.3);
     }
 
     .add-icon {
-        background: #fff2c7;
-        color: #b78a10;
+        background: #558c42;
     }
 
     .update-icon {
-        background: #e7edff;
-        color: #4465d9;
+        background: #367ab7;
     }
 
     .delete-icon {
-        background: #ffeded;
-        color: #d94b4b;
+        background: #cd6940;
     }
 
+    /* HEADINGS */
+
     .operation-card h2 {
-        font-size: 23px;
+        font-size: 21px;
         font-weight: 800;
-        color: #142447;
-        margin-bottom: 8px;
+        margin: 0 0 6px;
+    }
+
+    .add-card h2 {
+        color: #365b29;
+    }
+
+    .update-card h2 {
+        color: #245581;
+    }
+
+    .delete-card h2 {
+        color: #934523;
     }
 
     .operation-card p {
-        color: #8490a7;
+        color: #526478;
         font-size: 13px;
-        line-height: 1.6;
-        margin-bottom: 25px;
+        line-height: 1.5;
+        min-height: 40px;
+        margin: 0 0 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed rgba(0, 0, 0, 0.18);
     }
+
+    /* INPUT FIELDS */
 
     .operation-card label {
         display: block;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 700;
-        color: #344363;
-        margin-bottom: 8px;
+        margin-bottom: 5px;
+    }
+
+    .add-card label {
+        color: #41613a;
+    }
+
+    .update-card label {
+        color: #315e8b;
+    }
+
+    .delete-card label {
+        color: #9b5639;
     }
 
     .operation-card input {
         display: block;
         width: 100%;
-        height: 47px;
-        margin-bottom: 18px;
-        padding: 0 14px;
-        border: 1px solid #e1e6f0;
-        border-radius: 10px;
-        background: #f7f9fd;
+        min-width: 0;
+        height: 41px;
+        margin-bottom: 13px;
+        padding: 0 12px;
+        border: 1px solid;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.85);
         color: #17294b;
-        font-size: 14px;
+        font-size: 13px;
         outline: none;
         transition: 0.2s;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.035);
     }
 
-        .operation-card input:focus {
-            border-color: #476ce5;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(71, 108, 229, 0.1);
-        }
+    .add-card input {
+        border-color: #b7d59e;
+    }
 
-        .operation-card input::placeholder {
-            color: #a5aec0;
-        }
+    .update-card input {
+        border-color: #b5d4ed;
+    }
+
+    .delete-card input {
+        border-color: #e8c4aa;
+    }
+
+    .operation-card input::placeholder {
+        color: #8490a7;
+    }
+
+    .operation-card input:focus {
+        background: white;
+    }
+
+    .add-card input:focus {
+        border-color: #558c42;
+        box-shadow: 0 0 0 3px rgba(85, 140, 66, 0.13);
+    }
+
+    .update-card input:focus {
+        border-color: #367ab7;
+        box-shadow: 0 0 0 3px rgba(54, 122, 183, 0.13);
+    }
+
+    .delete-card input:focus {
+        border-color: #cd6940;
+        box-shadow: 0 0 0 3px rgba(205, 105, 64, 0.13);
+    }
 
     /* BUTTONS */
 
     .action-button {
         width: 100%;
-        height: 48px;
-        margin-top: 10px;
+        min-height: 44px;
+        margin-top: auto;
+        padding: 9px 10px;
         border: none;
-        border-radius: 11px;
-        font-size: 14px;
+        border-radius: 9px;
+        font-size: 13px;
         font-weight: 800;
         cursor: pointer;
         transition: 0.2s;
+        color: white;
     }
-
-        .action-button:hover {
-            transform: translateY(-2px);
-        }
 
     .add-button {
-        background: #ffcf3e;
-        color: #172448;
+        background: linear-gradient( to bottom, #61994b, #477537 );
+        box-shadow: 0 4px 0 #365b29;
     }
-
-        .add-button:hover {
-            background: #f2bd17;
-        }
 
     .update-button {
-        background: #4465d9;
-        color: white;
+        background: linear-gradient( to bottom, #438bc9, #28679e );
+        box-shadow: 0 4px 0 #245581;
     }
-
-        .update-button:hover {
-            background: #3452c0;
-        }
 
     .delete-button {
-        background: #dc4b4b;
-        color: white;
+        background: linear-gradient( to bottom, #d4784c, #b4512d );
+        box-shadow: 0 4px 0 #934523;
     }
 
-        .delete-button:hover {
-            background: #bf3434;
-        }
+    .action-button:hover {
+        filter: brightness(1.08);
+        transform: translateY(-2px);
+    }
+
+    .action-button:active {
+        transform: translateY(3px);
+        box-shadow: none;
+    }
 
     .action-button:disabled {
         opacity: 0.6;
@@ -630,15 +718,26 @@
         transform: none;
     }
 
+    /* DELETE WARNING */
+
     .delete-warning {
-        background: #fff1f1;
-        border: 1px solid #ffdada;
-        border-radius: 10px;
-        padding: 15px;
-        color: #bf4545;
-        font-size: 13px;
-        line-height: 1.7;
-        margin-bottom: 15px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid #e8b28f;
+        border-radius: 9px;
+        padding: 12px;
+        color: #994522;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .operation-card .message-box {
+        width: 100%;
+        margin: 12px 0 0;
+        padding: 11px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+        background: rgba(255, 255, 255, 0.85);
     }
 
     /* BACKGROUND DECORATIONS */
