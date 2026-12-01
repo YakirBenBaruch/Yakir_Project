@@ -67,18 +67,25 @@
     </div>
 
     <header class="topbar">
+
         <div class="brand">
             <span class="brand-icon">⚡</span>
             Yad2 <span>Pokémon Card</span>
         </div>
-        <span class="top-note">The Collector's Marketplace</span>
+
+        <span class="top-note">
+            The Collector's Marketplace
+        </span>
+
     </header>
 
     <main class="auth-layout">
 
         <section class="showcase">
 
-            <div class="tag">COLLECT • TRADE • DISCOVER</div>
+            <div class="tag">
+                COLLECT • TRADE • DISCOVER
+            </div>
 
             <h1>
                 Your next
@@ -211,13 +218,23 @@
                 if (registered == true)
                 {
                     <div class="status success" role="status">
+
                         @message
+
                     </div>
+
+                    <a href="/HomePage" class="continue-button">
+
+                        Continue to Home Page →
+
+                    </a>
                 }
                 else
                 {
                     <div class="status error" role="status">
+
                         @message
+
                     </div>
                 }
             }
@@ -262,11 +279,6 @@
 
     private async Task register()
     {
-        if (isSubmitting)
-        {
-            return;
-        }
-
         isSubmitting = true;
         registered = false;
         message = "";
@@ -284,17 +296,21 @@
             if (c.msg == "Customer Inserted Successfully")
             {
                 registered = true;
-                message = "Account created successfully! Welcome " + customer_Name + "!";
+
+                message = "Account created successfully! Welcome "
+                          + customer_Name + "!";
             }
             else
             {
-                message = "Registration failed. Please try again.";
+                registered = false;
+                message = c.msg;
             }
         }
 
-        catch (Exception)
+        catch (Exception ex)
         {
-            message = "Something went wrong. Please try again.";
+            registered = false;
+            message = ex.Message;
         }
 
         isSubmitting = false;
@@ -634,6 +650,32 @@
             cursor: wait;
         }
 
+    /* CONTINUE TO HOME PAGE */
+
+    .continue-button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        margin-top: 15px;
+        background: #4465d9;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 11px;
+        font-size: 15px;
+        font-weight: 800;
+        transition: 0.2s;
+    }
+
+        .continue-button:hover {
+            background: #3452c0;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(68, 101, 217, 0.25);
+        }
+
+    /* STATUS MESSAGES */
+
     .status {
         margin-top: 18px;
         padding: 13px;
@@ -787,7 +829,7 @@
         transform: scale(1.05);
     }
 
-    /* ELECTRIC */
+    /* ELECTRIC EFFECT */
 
     .electric-effect::before,
     .electric-effect::after,
@@ -795,7 +837,7 @@
         content: "";
         position: absolute;
         background: linear-gradient(180deg, #fff6a3, #ffd22f);
-        clip-path: polygon(50% 0%, 100% 0%, 66% 42%, 100% 42%, 38% 100%, 48% 56%, 15% 56%);
+        clip-path: polygon( 50% 0%, 100% 0%, 66% 42%, 100% 42%, 38% 100%, 48% 56%, 15% 56% );
         filter: drop-shadow(0 0 10px rgba(255, 208, 50, 0.95));
     }
 
@@ -832,10 +874,10 @@
         filter: drop-shadow(0 0 18px rgba(255, 220, 80, 0.95));
     }
 
-    /* WATER */
+    /* WATER EFFECT */
 
     .water-effect span {
-        background: radial-gradient(circle at 30% 30%, #eaf9ff, #7fd0ff 70%, #3aa3f5);
+        background: radial-gradient( circle at 30% 30%, #eaf9ff, #7fd0ff 70%, #3aa3f5 );
         border-radius: 50% 50% 55% 55%;
         box-shadow: 0 0 14px rgba(61, 160, 255, 0.55);
     }
@@ -869,7 +911,7 @@
         filter: drop-shadow(0 0 18px rgba(70, 173, 255, 0.85));
     }
 
-    /* GRASS */
+    /* GRASS EFFECT */
 
     .grass-effect span {
         width: 28px;
@@ -901,10 +943,10 @@
         filter: drop-shadow(0 0 18px rgba(92, 197, 101, 0.88));
     }
 
-    /* FIRE */
+    /* FIRE EFFECT */
 
     .fire-effect span {
-        background: radial-gradient(circle at 50% 70%, #fff0a5 0%, #ffb33b 35%, #ff6c23 70%, #e3381f 100%);
+        background: radial-gradient( circle at 50% 70%, #fff0a5 0%, #ffb33b 35%, #ff6c23 70%, #e3381f 100% );
         border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
         box-shadow: 0 0 16px rgba(255, 115, 37, 0.65);
     }
@@ -936,7 +978,7 @@
         filter: drop-shadow(0 0 18px rgba(255, 116, 47, 0.95));
     }
 
-    /* PSYCHIC */
+    /* PSYCHIC EFFECT */
 
     .psychic-effect span {
         border: 3px solid rgba(246, 155, 255, 0.95);
@@ -969,10 +1011,10 @@
         filter: drop-shadow(0 0 18px rgba(243, 153, 255, 0.95));
     }
 
-    /* GHOST */
+    /* GHOST EFFECT */
 
     .ghost-effect span {
-        background: radial-gradient(circle, rgba(213, 138, 255, 0.95), rgba(123, 67, 209, 0.72));
+        background: radial-gradient( circle, rgba(213, 138, 255, 0.95), rgba(123, 67, 209, 0.72) );
         border-radius: 50%;
         filter: blur(3px);
         box-shadow: 0 0 18px rgba(142, 84, 227, 0.5);
@@ -1041,6 +1083,7 @@
     /* ANIMATION */
 
     @@keyframes floating {
+
         0% {
             transform: translateY(0);
         }
@@ -1054,7 +1097,7 @@
         }
     }
 
-    /* RESPONSIVE */
+    /* RESPONSIVE DESIGN */
 
     @@media (max-width: 1400px) {
 
@@ -1082,6 +1125,7 @@
     }
 
     @@media (max-width: 800px) {
+
         .auth-page {
             padding: 12px;
         }

@@ -23,6 +23,7 @@ namespace Yakir_Project
                 string sql = "INSERT INTO customer (customer_Name, customer_Email, customer_Password) VALUES (@name, @email, @password)";
 
                 MySqlCommand cmd = new MySqlCommand(sql, con);
+
                 cmd.Parameters.AddWithValue("@name", customerName);
                 cmd.Parameters.AddWithValue("@email", customerEmail);
                 cmd.Parameters.AddWithValue("@password", customerPassword);
@@ -55,6 +56,7 @@ namespace Yakir_Project
                 string sql = "UPDATE customer SET customer_Name = @name, customer_Email = @email, customer_Password = @password WHERE customer_Id = @id";
 
                 using MySqlCommand cmd = new MySqlCommand(sql, con);
+
                 cmd.Parameters.AddWithValue("@id", customerId);
                 cmd.Parameters.AddWithValue("@name", customerName);
                 cmd.Parameters.AddWithValue("@email", customerEmail);
@@ -66,7 +68,6 @@ namespace Yakir_Project
                 {
                     msg = "Customer Updated Successfully";
                 }
-
                 else
                 {
                     msg = "Customer Not Updated";
@@ -89,6 +90,7 @@ namespace Yakir_Project
                 string sql = "DELETE FROM customer WHERE customer_Id = @id";
 
                 MySqlCommand cmd = new MySqlCommand(sql, con);
+
                 cmd.Parameters.AddWithValue("@id", customerId);
 
                 int x = await cmd.ExecuteNonQueryAsync();
@@ -97,7 +99,6 @@ namespace Yakir_Project
                 {
                     msg = "Customer Deleted Successfully";
                 }
-
                 else
                 {
                     msg = "Customer Not Deleted";
@@ -118,11 +119,13 @@ namespace Yakir_Project
             {
                 MySqlConnection con = new MySqlConnection();
                 con.ConnectionString = connectionString;
+
                 await con.OpenAsync();
 
                 string sql = "SELECT customer_Id, customer_Name, customer_Email FROM customer";
 
                 MySqlCommand cmd = new MySqlCommand();
+
                 cmd.Connection = con;
                 cmd.CommandText = sql;
 
@@ -151,6 +154,55 @@ namespace Yakir_Project
             }
 
             return customers;
+        }
+
+        public async Task<bool> SELECT()
+        {
+            try
+            {
+                using MySqlConnection con = new MySqlConnection(connectionString);
+
+                await con.OpenAsync();
+
+                string sql = "SELECT customer_Id, customer_Name FROM customer WHERE customer_Email = @email AND customer_Password = @password";
+
+                MySqlCommand cmd = new MySqlCommand(sql, con);
+
+                cmd.Parameters.AddWithValue("@email", customerEmail);
+                cmd.Parameters.AddWithValue("@password", customerPassword);
+
+                var reader = await cmd.ExecuteReaderAsync();
+
+                if (await reader.ReadAsync())
+                {
+                    customerId = reader.GetInt32(0);
+                    customerName = reader["customer_Name"].ToString();
+
+                    msg = "Login Successfully";
+
+                    reader.Close();
+                    con.Close();
+
+                    return true;
+                }
+
+                else
+                {
+                    msg = "Incorrect email or password";
+
+                    reader.Close();
+                    con.Close();
+
+                    return false;
+                }
+            }
+
+            catch (Exception ex)
+            {
+                msg = ex.Message;
+
+                return false;
+            }
         }
     }
 }
