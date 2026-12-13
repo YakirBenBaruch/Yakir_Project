@@ -1,6 +1,8 @@
 ﻿@page "/Login"
 @using Yakir_Project
 @using MySql.Data.MySqlClient
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+@inject ProtectedSessionStorage LOGIN
 
 <PageTitle>Login - Yad2 Pokémon Card</PageTitle>
 
@@ -8,50 +10,37 @@
 
     <div class="login-decoration">
 
-        <img class="side-card first-card"
+        <img class="login-side-card upper-left-card"
              src="https://images.pokemontcg.io/base1/58.png" />
 
-        <img class="side-card second-card"
+        <img class="login-side-card upper-right-card"
              src="https://images.pokemontcg.io/base1/4.png" />
 
-        <img class="side-card third-card"
+        <img class="login-side-card lower-left-card"
              src="https://images.pokemontcg.io/base1/2.png" />
 
-        <img class="side-card fourth-card"
+        <img class="login-side-card lower-right-card"
              src="https://images.pokemontcg.io/base1/10.png" />
 
-
-        <img class="side-pokemon squirtle"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" />
-
-        <img class="side-pokemon snorlax"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png" />
-
-        <img class="side-pokemon dragonite"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" />
-
-
-        <img class="extra-pokemon blastoise"
+        <img class="login-extra-pokemon blastoise"
              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png" />
 
-        <img class="extra-pokemon rayquaza"
+        <img class="login-extra-pokemon rayquaza"
              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" />
 
-
-        <img class="extra-pokemon venusaur"
+        <img class="login-extra-pokemon venusaur"
              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png" />
 
-        <img class="extra-pokemon greninja"
+        <img class="login-extra-pokemon greninja"
              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png" />
 
+        <div class="login-pokeball left-edge-pokeball"></div>
 
-        <div class="pokeball ball-one"></div>
+        <div class="login-pokeball bottom-right-pokeball"></div>
 
-        <div class="pokeball ball-two"></div>
+        <div class="login-pokeball left-background-pokeball"></div>
 
-        <div class="pokeball ball-three"></div>
-
-        <div class="pokeball ball-four"></div>
+        <div class="login-pokeball right-background-pokeball"></div>
 
     </div>
 
@@ -59,13 +48,13 @@
 
         <div class="login-brand">
 
-            <span class="brand-icon">⚡</span>
+            <span class="login-lightning-icon">⚡</span>
 
-            Yad2 <span>Pokémon Card</span>
+            Yad2 <span class="login-brand-title">Pokémon Card</span>
 
         </div>
 
-        <span class="header-note">
+        <span class="login-header-note">
             The Collector's Marketplace
         </span>
 
@@ -79,33 +68,27 @@
                 COLLECT • TRADE • DISCOVER
             </div>
 
-            <h1>
+            <h1 class="login-showcase-title">
                 Welcome back,
-                <span>Pokémon Trainer!</span>
+                <span class="login-trainer-title">Pokémon Trainer!</span>
             </h1>
 
-            <p>
+            <p class="login-showcase-description">
                 Your legendary collection is waiting for you.
                 Log in and continue your Pokémon journey.
             </p>
 
-            <div class="pokemon-scene">
+            <div class="login-pokemon-scene">
 
-                <img class="login-mewtwo"
-                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png" />
-
-                <img class="login-charizard"
-                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" />
-
-                <img class="login-pikachu"
+                <img class="login-pikachu login-scene-pokemon"
                      src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" />
 
-                <img class="login-mew"
+                <img class="login-mew login-scene-pokemon"
                      src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png" />
 
             </div>
 
-            <div class="showcase-footer">
+            <div class="login-showcase-footer">
 
                 ✦ Discover rare cards &nbsp; ✦ Join collectors
 
@@ -115,14 +98,16 @@
 
         <section class="login-form-section">
 
-            <img class="form-pokemon"
+            <img class="login-eevee"
                  src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" />
 
-            <div class="welcome-badge">
+            <div class="login-welcome-badge">
                 WELCOME BACK!
             </div>
 
-            <h2>Log in to your account</h2>
+            <h2 class="login-form-title">
+                Log in to your account
+            </h2>
 
             <p class="login-description">
                 Enter your details to continue.
@@ -133,9 +118,12 @@
 
                 <div class="login-field">
 
-                    <label>Email Address</label>
+                    <label class="login-field-label">
+                        Email Address
+                    </label>
 
-                    <input type="text"
+                    <input class="login-field-input"
+                           type="text"
                            @bind="customer.customerEmail"
                            placeholder="Enter your email"
                            autocomplete="username"
@@ -145,9 +133,12 @@
 
                 <div class="login-field">
 
-                    <label>Password</label>
+                    <label class="login-field-label">
+                        Password
+                    </label>
 
-                    <input type="password"
+                    <input class="login-field-input"
+                           type="password"
                            @bind="customer.customerPassword"
                            placeholder="Enter your password"
                            autocomplete="current-password"
@@ -182,7 +173,8 @@
 
                     </div>
 
-                    <a href="/HomePage" class="continue-button">
+                    <a href="/HomePage"
+                       class="login-continue-button">
 
                         Continue to Home Page →
 
@@ -198,11 +190,11 @@
                 }
             }
 
-            <div class="register-link">
+            <div class="login-register-link">
 
                 Don't have an account?
 
-                <a href="/">
+                <a class="login-register-anchor" href="/">
                     Create an account
                 </a>
 
@@ -214,7 +206,7 @@
 
             </div>
 
-            <div class="bottom-pokemon">
+            <div class="login-form-bottom-pokemon">
 
                 <img class="bottom-charmander"
                      src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" />
@@ -234,19 +226,12 @@
 
     </footer>
 
+    <div class="login-bottom-collection">
 
-    <div class="bottom-collection">
-
-        <img class="collection-pokemon vaporeon"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/134.png" />
-
-        <img class="collection-pokemon jolteon"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png" />
-
-        <img class="collection-pokemon flareon"
+        <img class="login-collection-pokemon flareon"
              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png" />
 
-        <img class="collection-pokemon sylveon"
+        <img class="login-collection-pokemon sylveon"
              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png" />
 
     </div>
@@ -271,9 +256,10 @@
 
         if (isSuccess == true)
         {
+            await MySession.SetAsync("name", customer.customerName);
+
             statusMessage = "Login completed successfully! Welcome " + customer.customerName + "!";
         }
-
         else
         {
             statusMessage = customer.msg;
@@ -300,7 +286,6 @@
         color: #162345;
     }
 
-
     .login-header {
         max-width: 1150px;
         margin: auto;
@@ -321,21 +306,20 @@
         color: #14264d;
     }
 
-        .login-brand span:not(.brand-icon) {
+        .login-brand .login-brand-title {
             color: #4465d9;
         }
 
-        .login-brand .brand-icon {
+        .login-brand .login-lightning-icon {
             background: #ffcf3e;
             padding: 10px;
             border-radius: 13px;
         }
 
-    .login-page .header-note {
+    .login-page .login-header-note {
         font-size: 13px;
         color: #7c879e;
     }
-
 
     .login-container {
         max-width: 1150px;
@@ -381,7 +365,7 @@
         letter-spacing: 1.5px;
     }
 
-    .login-showcase h1 {
+    .login-showcase .login-showcase-title {
         position: relative;
         font-size: 43px;
         font-weight: 800;
@@ -389,26 +373,25 @@
         margin: 27px 0 17px;
     }
 
-        .login-showcase h1 span {
+        .login-showcase .login-showcase-title .login-trainer-title {
             display: block;
             color: #ffcf3e;
         }
 
-    .login-showcase p {
+    .login-showcase .login-showcase-description {
         position: relative;
         color: #b6c5e5;
         font-size: 15px;
         line-height: 1.8;
     }
 
-
-    .pokemon-scene {
+    .login-pokemon-scene {
         position: relative;
         height: 310px;
         margin-top: 15px;
     }
 
-        .pokemon-scene img {
+        .login-pokemon-scene .login-scene-pokemon {
             object-fit: contain;
             filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
             pointer-events: none;
@@ -454,7 +437,7 @@
         animation: login-floating 3.5s ease-in-out infinite;
     }
 
-    .showcase-footer {
+    .login-showcase-footer {
         position: relative;
         color: #aebfe8;
         font-size: 12px;
@@ -470,7 +453,7 @@
         background: white;
     }
 
-    .form-pokemon {
+    .login-eevee {
         position: absolute;
         width: 120px;
         height: 120px;
@@ -481,7 +464,7 @@
         animation: login-floating 5s ease-in-out infinite;
     }
 
-    .welcome-badge {
+    .login-welcome-badge {
         display: inline-block;
         width: fit-content;
         background: #fff2c7;
@@ -493,7 +476,7 @@
         letter-spacing: 1px;
     }
 
-    .login-form-section h2 {
+    .login-form-section .login-form-title {
         font-size: 30px;
         font-weight: 800;
         color: #142447;
@@ -507,12 +490,11 @@
         margin-bottom: 34px;
     }
 
-
     .login-field {
         margin-bottom: 23px;
     }
 
-        .login-field label {
+        .login-field .login-field-label {
             display: block;
             margin-bottom: 9px;
             font-size: 13px;
@@ -520,7 +502,7 @@
             color: #344363;
         }
 
-        .login-field input {
+        .login-field .login-field-input {
             display: block;
             width: 100%;
             height: 50px;
@@ -534,16 +516,15 @@
             transition: 0.2s;
         }
 
-            .login-field input:focus {
+            .login-field .login-field-input:focus {
                 border-color: #476ce5;
                 background: white;
                 box-shadow: 0 0 0 4px rgba(71, 108, 229, 0.1);
             }
 
-            .login-field input::placeholder {
+            .login-field .login-field-input::placeholder {
                 color: #a5aec0;
             }
-
 
     .login-button {
         width: 100%;
@@ -571,8 +552,7 @@
             transform: none;
         }
 
-
-    .continue-button {
+    .login-continue-button {
         display: block;
         width: 100%;
         padding: 15px;
@@ -587,12 +567,11 @@
         transition: 0.2s;
     }
 
-        .continue-button:hover {
+        .login-continue-button:hover {
             background: #3452c0;
             color: white;
             transform: translateY(-2px);
         }
-
 
     .login-success {
         margin-top: 18px;
@@ -614,22 +593,21 @@
         text-align: center;
     }
 
-
-    .register-link {
+    .login-register-link {
         margin-top: 25px;
         color: #8490a7;
         text-align: center;
         font-size: 13px;
     }
 
-        .register-link a {
+        .login-register-link .login-register-anchor {
             color: #4465d9;
             font-weight: 700;
             text-decoration: none;
             margin-left: 4px;
         }
 
-            .register-link a:hover {
+            .login-register-link .login-register-anchor:hover {
                 text-decoration: underline;
             }
 
@@ -644,9 +622,7 @@
         z-index: 2;
     }
 
-
-
-    .bottom-pokemon {
+    .login-form-bottom-pokemon {
         position: absolute;
         bottom: 0;
         left: 0;
@@ -671,7 +647,6 @@
         transform: rotate(-15deg);
     }
 
-
     .login-decoration {
         position: absolute;
         inset: 0;
@@ -680,38 +655,38 @@
         z-index: 0;
     }
 
-    .side-card {
+    .login-side-card {
         position: absolute;
         width: 165px;
         border-radius: 12px;
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
 
-    .first-card {
+    .upper-left-card {
         left: -65px;
         top: 100px;
         transform: rotate(25deg);
     }
 
-    .second-card {
+    .upper-right-card {
         right: -65px;
         top: 170px;
         transform: rotate(-25deg);
     }
 
-    .third-card {
+    .lower-left-card {
         left: -55px;
         bottom: 65px;
         transform: rotate(18deg);
     }
 
-    .fourth-card {
+    .lower-right-card {
         right: -65px;
         bottom: 240px;
         transform: rotate(-20deg);
     }
 
-    .side-pokemon {
+    .login-side-pokemon {
         position: absolute;
         width: 170px;
         object-fit: contain;
@@ -738,8 +713,7 @@
         transform: rotate(-18deg);
     }
 
-
-    .extra-pokemon {
+    .login-extra-pokemon {
         position: absolute;
         width: clamp(110px, 10vw, 240px);
         object-fit: contain;
@@ -748,7 +722,6 @@
         z-index: 1;
         animation: side-floating 5s ease-in-out infinite;
     }
-
 
     .blastoise {
         top: 13%;
@@ -762,7 +735,6 @@
         width: clamp(130px, 12vw, 280px);
         animation-delay: -2s;
     }
-
 
     .venusaur {
         top: 13%;
@@ -778,8 +750,7 @@
         animation-delay: -1s;
     }
 
-
-    .bottom-collection {
+    .login-bottom-collection {
         position: relative;
         z-index: 1;
         max-width: 1150px;
@@ -792,7 +763,7 @@
         pointer-events: none;
     }
 
-    .collection-pokemon {
+    .login-collection-pokemon {
         width: 15%;
         min-width: 0;
         object-fit: contain;
@@ -816,8 +787,7 @@
         animation-delay: -2.5s;
     }
 
-
-    .pokeball {
+    .login-pokeball {
         position: absolute;
         width: 330px;
         height: 330px;
@@ -827,7 +797,7 @@
         background: linear-gradient( to bottom, #ed4545 0%, #ed4545 45%, #172448 45%, #172448 55%, white 55%, white 100% );
     }
 
-        .pokeball::after {
+        .login-pokeball::after {
             content: "";
             position: absolute;
             width: 80px;
@@ -840,19 +810,19 @@
             transform: translate(-50%, -50%);
         }
 
-    .ball-one {
+    .left-edge-pokeball {
         top: 250px;
         left: -130px;
         transform: rotate(25deg);
     }
 
-    .ball-two {
+    .bottom-right-pokeball {
         bottom: -100px;
         right: -100px;
         transform: rotate(-25deg);
     }
 
-    .ball-three {
+    .left-background-pokeball {
         width: 420px;
         height: 420px;
         left: 8%;
@@ -862,7 +832,7 @@
         z-index: -1;
     }
 
-    .ball-four {
+    .right-background-pokeball {
         width: 380px;
         height: 380px;
         right: 8%;
@@ -880,7 +850,6 @@
         position: relative;
         z-index: 2;
     }
-
 
     @@keyframes login-floating {
 
@@ -929,12 +898,12 @@
 
     @@media (max-width: 1550px) {
 
-        .extra-pokemon {
+        .login-extra-pokemon {
             display: none;
         }
 
-        .ball-three,
-        .ball-four {
+        .left-background-pokeball,
+        .right-background-pokeball {
             display: none;
         }
     }
@@ -957,7 +926,7 @@
             padding: 45px 30px;
         }
 
-        .login-showcase h1 {
+        .login-showcase .login-showcase-title {
             font-size: 33px;
         }
 
@@ -966,7 +935,7 @@
             width: 65px;
         }
 
-        .form-pokemon {
+        .login-eevee {
             width: 85px;
             height: 85px;
         }
@@ -990,11 +959,11 @@
             padding: 65px 30px 40px;
         }
 
-        .pokemon-scene {
+        .login-pokemon-scene {
             height: 210px;
         }
 
-            .pokemon-scene img {
+            .login-pokemon-scene .login-scene-pokemon {
                 max-height: 190px;
             }
 
@@ -1002,7 +971,7 @@
             max-height: 80px !important;
         }
 
-        .login-page .header-note {
+        .login-page .login-header-note {
             display: none;
         }
 
@@ -1010,17 +979,17 @@
             font-size: 18px;
         }
 
-        .form-pokemon {
+        .login-eevee {
             width: 85px;
             height: 85px;
         }
 
-        .bottom-collection {
+        .login-bottom-collection {
             flex-wrap: wrap;
             gap: 10px;
         }
 
-        .collection-pokemon {
+        .login-collection-pokemon {
             width: 28%;
         }
     }
@@ -1031,9 +1000,9 @@
         .login-charizard,
         .login-mewtwo,
         .login-mew,
-        .form-pokemon,
-        .collection-pokemon,
-        .extra-pokemon {
+        .login-eevee,
+        .login-collection-pokemon,
+        .login-extra-pokemon {
             animation: none;
         }
 
