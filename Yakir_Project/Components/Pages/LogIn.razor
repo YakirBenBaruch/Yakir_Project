@@ -2,6 +2,7 @@
 @using Yakir_Project
 @using MySql.Data.MySqlClient
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+ 
 @inject ProtectedSessionStorage LOGIN
 
 <PageTitle>Login - Yad2 Pokémon Card</PageTitle>
@@ -256,7 +257,7 @@
 
         if (isSuccess == true)
         {
-            await MySession.SetAsync("name", customer.customerName);
+            await LOGIN.SetAsync("name", customer.customerName);
 
             statusMessage = "Login completed successfully! Welcome " + customer.customerName + "!";
         }
