@@ -1,4 +1,4 @@
-﻿@page "/"
+﻿@page "/Register"
 @using Yakir_Project
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @inject ProtectedSessionStorage REGISTER
@@ -376,7 +376,7 @@
 
             if (c.msg == "Customer Inserted Successfully")
             {
-                await הרשמה.SetAsync("name", customer_Name);
+                await REGISTER.SetAsync("name", customer_Name);
 
                 registered = true;
 
@@ -391,7 +391,6 @@
                 message = c.msg;
             }
         }
-
         catch (Exception ex)
         {
             registered = false;

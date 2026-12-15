@@ -1,9 +1,9 @@
-﻿@page "/Login"
+﻿@page "/"
+@page "/Login"
 @using Yakir_Project
-@using MySql.Data.MySqlClient
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
- 
 @inject ProtectedSessionStorage LOGIN
+@inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
 
 <PageTitle>Login - Yad2 Pokémon Card</PageTitle>
 
@@ -36,11 +36,8 @@
              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png" />
 
         <div class="login-pokeball left-edge-pokeball"></div>
-
         <div class="login-pokeball bottom-right-pokeball"></div>
-
         <div class="login-pokeball left-background-pokeball"></div>
-
         <div class="login-pokeball right-background-pokeball"></div>
 
     </div>
@@ -48,11 +45,8 @@
     <header class="login-header">
 
         <div class="login-brand">
-
             <span class="login-lightning-icon">⚡</span>
-
             Yad2 <span class="login-brand-title">Pokémon Card</span>
-
         </div>
 
         <span class="login-header-note">
@@ -90,9 +84,7 @@
             </div>
 
             <div class="login-showcase-footer">
-
                 ✦ Discover rare cards &nbsp; ✦ Join collectors
-
             </div>
 
         </section>
@@ -169,24 +161,18 @@
                 if (isSuccess == true)
                 {
                     <div class="login-success">
-
                         @statusMessage
-
                     </div>
 
                     <a href="/HomePage"
                        class="login-continue-button">
-
                         Continue to Home Page →
-
                     </a>
                 }
                 else
                 {
                     <div class="login-error">
-
                         @statusMessage
-
                     </div>
                 }
             }
@@ -195,16 +181,14 @@
 
                 Don't have an account?
 
-                <a class="login-register-anchor" href="/">
+                <a class="login-register-anchor" href="/Register">
                     Create an account
                 </a>
 
             </div>
 
             <div class="login-form-footer">
-
                 ⚡ Catch them all. Collect them all.
-
             </div>
 
             <div class="login-form-bottom-pokemon">
@@ -222,9 +206,7 @@
     </main>
 
     <footer class="login-footer">
-
         © 2026 Yad2 Pokémon Card. Made for collectors.
-
     </footer>
 
     <div class="login-bottom-collection">
@@ -259,7 +241,8 @@
         {
             await LOGIN.SetAsync("name", customer.customerName);
 
-            statusMessage = "Login completed successfully! Welcome " + customer.customerName + "!";
+            statusMessage = "Login completed successfully! Welcome "
+                            + customer.customerName + "!";
         }
         else
         {
