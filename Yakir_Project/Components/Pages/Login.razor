@@ -1,0 +1,139 @@
+﻿@page "/"
+@page "/Login"
+
+@* הגדרת דף ההתחברות כדף הראשון באתר *@
+
+@using Yakir_Project
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+
+@* הגדרת Session לשמירת פרטי המשתמש ואפשרות ניווט בין דפים *@
+
+@inject ProtectedSessionStorage LOGIN
+@inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
+
+@* הפעלת פעולת ההתחברות בעת שליחת הטופס ללא טעינה מחדש של הדף *@
+
+<form @onsubmit="HandleLogin"
+      @onsubmit:preventDefault="true">
+
+    <div class="login-field">
+
+        <label class="login-field-label">
+            Email Address
+        </label>
+
+        @* קישור כתובת המייל שהוזנה לתכונה המתאימה בעצם customer *@
+
+        <input class="login-field-input"
+               type="text"
+               @bind="customer.customerEmail"
+               placeholder="Enter your email"
+               autocomplete="username"
+               required />
+
+    </div>
+
+    <div class="login-field">
+
+        <label class="login-field-label">
+            Password
+        </label>
+
+        @* קישור הסיסמה שהוזנה לתכונה המתאימה בעצם customer *@
+
+        <input class="login-field-input"
+               type="password"
+               @bind="customer.customerPassword"
+               placeholder="Enter your password"
+               autocomplete="current-password"
+               required />
+
+    </div>
+
+    @* חסימת כפתור ההתחברות בזמן ביצוע הפעולה כדי למנוע לחיצות חוזרות *@
+
+    <button class="login-button"
+            type="submit"
+            disabled="@isSubmitting">
+
+        @if (isSubmitting == true)
+        {
+            <span>Logging in...</span>
+        }
+        else
+        {
+            <span>Log in</span>
+        }
+
+    </button>
+
+</form>
+
+@* הצגת הודעת הצלחה או שגיאה בהתאם לתוצאת ההתחברות *@
+
+@if (statusMessage != "")
+{
+    if (isSuccess == true)
+    {
+        <div class="login-success">
+            @statusMessage
+        </div>
+
+        <a href="/HomePage"
+           class="login-continue-button">
+            Continue to Home Page →
+        </a>
+    }
+    else
+    {
+        <div class="login-error">
+            @statusMessage
+        </div>
+    }
+}
+
+@* מעבר לדף ההרשמה עבור משתמש שאין לו חשבון *@
+
+<div class="login-register-link">
+
+    Don't have an account?
+
+    <a class="login-register-anchor" href="/Register">
+        Create an account
+    </a>
+
+</div>
+
+@code
+{
+
+    private Customer customer = new Customer();
+
+    private bool isSubmitting = false;
+    private bool isSuccess = false;
+    private string statusMessage = "";
+
+    // פעולה אסינכרונית האחראית על תהליך ההתחברות לאתר
+
+    private async Task HandleLogin()
+    {
+        isSubmitting = true;
+        isSuccess = false;
+        statusMessage = "";
+
+        isSuccess = await customer.SELECT();
+
+        if (isSuccess == true)
+        {
+            await LOGIN.SetAsync("name", customer.customerName);
+
+            statusMessage = "Login completed successfully! Welcome " + customer.customerName + "!";             
+        }
+        else
+        {
+            statusMessage = customer.msg;
+        }
+
+        isSubmitting = false;
+    }
+}

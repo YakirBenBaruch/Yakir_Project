@@ -1,0 +1,802 @@
+﻿@page "/DeleteUser"
+@using Yakir_Project
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+@inject ProtectedSessionStorage DELETESESSION
+
+<PageTitle>Delete Account - Yad2 Pokémon Card</PageTitle>
+
+<div class="delete-page">
+
+    <div class="delete-page-decoration">
+
+        <img class="delete-side-pokemon delete-charizard"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" />
+
+        <img class="delete-side-pokemon delete-mewtwo"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png" />
+
+        <img class="delete-side-pokemon delete-gengar"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png" />
+
+        <img class="delete-side-pokemon delete-dragonite"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" />
+
+        <div class="delete-pokeball delete-left-pokeball"></div>
+
+        <div class="delete-pokeball delete-right-pokeball"></div>
+
+    </div>
+
+    <header class="delete-header">
+
+        <div class="delete-brand">
+
+            <span class="delete-brand-icon">⚡</span>
+
+            Yad2 <span class="delete-brand-title">Pokémon Card</span>
+
+        </div>
+
+        <span class="delete-header-note">
+            The Collector's Marketplace
+        </span>
+
+    </header>
+
+    <main class="delete-container">
+
+        <section class="delete-showcase">
+
+            <div class="delete-showcase-tag">
+                ACCOUNT SETTINGS
+            </div>
+
+            <h1 class="delete-showcase-title">
+
+                Goodbye,
+
+                <span class="delete-trainer-title">
+                    Pokémon Trainer!
+                </span>
+
+            </h1>
+
+            <p class="delete-showcase-description">
+
+                We are sorry to see you leave.
+                Deleting your account is a permanent action.
+
+            </p>
+
+            <div class="delete-pokemon-scene">
+
+                <img class="delete-pikachu"
+                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" />
+
+                <img class="delete-eevee"
+                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" />
+
+            </div>
+
+            <div class="delete-showcase-footer">
+                Every great journey deserves a new adventure.
+            </div>
+
+        </section>
+
+        <section class="delete-form-section">
+
+            <div class="delete-warning-badge">
+                ACCOUNT DELETION
+            </div>
+
+            <h2 class="delete-form-title">
+                Delete your account
+            </h2>
+
+            @if (isDeleted == false)
+            {
+                <p class="delete-form-description">
+
+                    Enter your customer ID and password.
+
+                </p>
+
+                <form @onsubmit="DeleteAccount"
+                      @onsubmit:preventDefault="true">
+
+                    <div class="delete-form-field">
+
+                        <label class="delete-field-label">
+                            Customer ID
+                        </label>
+
+                        <input class="delete-field-input"
+                               type="number"
+                               @bind="customer.customerId"
+                               placeholder="Enter your ID"
+                               min="1"
+                               required />
+
+                    </div>
+
+                    <div class="delete-form-field">
+
+                        <label class="delete-field-label">
+                            Password
+                        </label>
+
+                        <input class="delete-field-input"
+                               type="password"
+                               @bind="customer.customerPassword"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required />
+
+                    </div>
+
+                    <div class="delete-warning-message">
+
+                        Deleting your account is permanent.
+                        This action cannot be undone.
+
+                    </div>
+
+                    <div class="delete-confirmation">
+
+                        <input class="delete-confirmation-checkbox"
+                               type="checkbox"
+                               id="confirmDeletion"
+                               @bind="isConfirmed"
+                               required />
+
+                        <label class="delete-confirmation-label"
+                               for="confirmDeletion">
+
+                            I confirm that I want to delete my account.
+
+                        </label>
+
+                    </div>
+
+                    <button class="delete-account-button"
+                            type="submit"
+                            disabled="@(isSubmitting || !isConfirmed)">
+
+                        @if (isSubmitting == true)
+                        {
+                            <span>Deleting account...</span>
+                        }
+                        else
+                        {
+                            <span>Delete my account</span>
+                        }
+
+                    </button>
+
+                </form>
+
+                <div class="delete-home-link">
+
+                    <a class="delete-home-anchor" href="/HomePage">
+
+                        Return to Home Page
+
+                    </a>
+
+                </div>
+            }
+
+            @if (message != "")
+            {
+                if (isDeleted == true)
+                {
+                    <div class="delete-success-message">
+
+                        @message
+
+                    </div>
+
+                    <a class="delete-login-button" href="/Login">
+
+                        Return to Login
+
+                    </a>
+                }
+                else
+                {
+                    <div class="delete-error-message">
+
+                        @message
+
+                    </div>
+                }
+            }
+
+            <div class="delete-form-footer">
+
+                ⚡ Yad2 Pokémon Card
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="delete-page-footer">
+
+        © 2026 Yad2 Pokémon Card. Made for collectors.
+
+    </footer>
+
+</div>
+
+@code
+{
+    private Customer customer = new Customer();
+
+    private bool isConfirmed = false;
+    private bool isDeleted = false;
+    private bool isSubmitting = false;
+
+    private string message = "";
+
+    private async Task DeleteAccount()
+    {
+        if (isConfirmed == true && isSubmitting == false
+            && isDeleted == false && customer.customerId > 0
+            && customer.customerPassword != "")
+        {
+            isSubmitting = true;
+            message = "";
+
+            try
+            {
+                await customer.DELETE();
+
+                if (customer.msg == "Customer Deleted Successfully")
+                {
+                    isDeleted = true;
+                    customer.customerPassword = "";
+
+                    message = "Your account was deleted successfully!";
+
+                    try
+                    {
+                        await DELETESESSION.DeleteAsync("name");
+                    }
+                    catch
+                    {
+                        message = "Account deleted, but session could not be cleared.";
+                    }
+                }
+                else
+                {
+                    if (customer.msg == "Incorrect ID or password")
+                    {
+                        message = customer.msg;
+                    }
+                    else
+                    {
+                        message = "Your account could not be deleted.";
+                    }
+                }
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+    }
+}
+
+<style>
+
+    .delete-page * {
+        box-sizing: border-box;
+    }
+
+    .delete-page {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 25px 110px;
+        background: radial-gradient(circle at center, #ffffff, #e0e7f8);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #162345;
+    }
+
+    .delete-header {
+        max-width: 1150px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0 25px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .delete-brand {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 23px;
+        font-weight: 800;
+        color: #14264d;
+    }
+
+    .delete-brand-icon {
+        background: #ffcf3e;
+        padding: 10px;
+        border-radius: 13px;
+    }
+
+    .delete-brand-title {
+        color: #4465d9;
+    }
+
+    .delete-header-note {
+        font-size: 13px;
+        color: #7c879e;
+    }
+
+    .delete-container {
+        max-width: 1150px;
+        min-height: 620px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: white;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 20px 65px rgba(30, 52, 100, 0.14);
+    }
+
+    .delete-showcase {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #12295e, #0a1535);
+        padding: 45px;
+        color: white;
+    }
+
+        .delete-showcase::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            background: rgba(66, 112, 255, 0.15);
+            right: -170px;
+            bottom: -50px;
+        }
+
+    .delete-showcase-tag {
+        display: inline-block;
+        padding: 9px 15px;
+        border-radius: 25px;
+        background: rgba(255, 207, 57, 0.13);
+        color: #ffdc6b;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .delete-showcase-title {
+        position: relative;
+        font-size: 43px;
+        font-weight: 800;
+        line-height: 1.15;
+        margin: 27px 0 17px;
+    }
+
+    .delete-trainer-title {
+        display: block;
+        color: #ffcf3e;
+    }
+
+    .delete-showcase-description {
+        position: relative;
+        color: #b6c5e5;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .delete-pokemon-scene {
+        position: relative;
+        height: 310px;
+        margin-top: 15px;
+    }
+
+    .delete-pikachu {
+        position: absolute;
+        width: 220px;
+        max-width: 48%;
+        left: 5%;
+        bottom: 0;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
+        animation: delete-floating 4s ease-in-out infinite;
+    }
+
+    .delete-eevee {
+        position: absolute;
+        width: 200px;
+        max-width: 45%;
+        right: 5%;
+        bottom: 20px;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
+        animation: delete-floating 5s ease-in-out infinite;
+    }
+
+    .delete-showcase-footer {
+        position: relative;
+        color: #aebfe8;
+        font-size: 12px;
+    }
+
+    .delete-form-section {
+        position: relative;
+        padding: 65px 55px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: white;
+    }
+
+    .delete-warning-badge {
+        display: inline-block;
+        width: fit-content;
+        background: #ffeded;
+        color: #c33c3c;
+        border-radius: 20px;
+        padding: 7px 13px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .delete-form-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: #142447;
+        margin: 16px 0 8px;
+        letter-spacing: -1px;
+    }
+
+    .delete-form-description {
+        color: #8490a7;
+        font-size: 14px;
+        margin-bottom: 34px;
+    }
+
+    .delete-form-field {
+        margin-bottom: 23px;
+    }
+
+    .delete-field-label {
+        display: block;
+        margin-bottom: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #344363;
+    }
+
+    .delete-field-input {
+        display: block;
+        width: 100%;
+        height: 50px;
+        border: 1px solid #e1e6f0;
+        background: #f7f9fd;
+        border-radius: 11px;
+        padding: 0 15px;
+        font-size: 14px;
+        color: #17294b;
+        outline: none;
+        transition: 0.2s;
+    }
+
+        .delete-field-input:focus {
+            border-color: #476ce5;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(71, 108, 229, 0.1);
+        }
+
+        .delete-field-input::placeholder {
+            color: #a5aec0;
+        }
+
+    .delete-warning-message {
+        background: #fff2c7;
+        color: #a77b0e;
+        margin-top: 18px;
+        padding: 15px;
+        border-radius: 11px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .delete-confirmation {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .delete-confirmation-checkbox {
+        width: 17px;
+        height: 17px;
+        accent-color: #dc3545;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .delete-confirmation-label {
+        color: #344363;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .delete-account-button {
+        width: 100%;
+        height: 52px;
+        margin-top: 20px;
+        background: #dc3545;
+        border: none;
+        border-radius: 11px;
+        color: white;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .delete-account-button:hover {
+            background: #bd2635;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(220, 53, 69, 0.25);
+        }
+
+        .delete-account-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    .delete-success-message {
+        margin-top: 18px;
+        padding: 13px;
+        background: #e1f8e8;
+        color: #16743d;
+        border-radius: 10px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .delete-error-message {
+        margin-top: 18px;
+        padding: 13px;
+        background: #ffeded;
+        color: #c33c3c;
+        border-radius: 10px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .delete-login-button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        margin-top: 15px;
+        background: #4465d9;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 800;
+        transition: 0.2s;
+    }
+
+        .delete-login-button:hover {
+            background: #3452c0;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .delete-home-link {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .delete-home-anchor {
+        color: #4465d9;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .delete-home-anchor:hover {
+            text-decoration: underline;
+        }
+
+    .delete-form-footer {
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #eef0f5;
+        text-align: center;
+        color: #8b95aa;
+        font-size: 12px;
+    }
+
+    .delete-page-decoration {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .delete-side-pokemon {
+        position: absolute;
+        width: 170px;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.15));
+        animation: delete-floating 5s ease-in-out infinite;
+    }
+
+    .delete-charizard {
+        top: 130px;
+        left: -45px;
+    }
+
+    .delete-mewtwo {
+        top: 160px;
+        right: -40px;
+        animation-delay: -1s;
+    }
+
+    .delete-gengar {
+        bottom: 65px;
+        left: -30px;
+        animation-delay: -2s;
+    }
+
+    .delete-dragonite {
+        bottom: 60px;
+        right: -40px;
+        animation-delay: -1.5s;
+    }
+
+    .delete-pokeball {
+        position: absolute;
+        width: 330px;
+        height: 330px;
+        border: 15px solid #172448;
+        border-radius: 50%;
+        opacity: 0.07;
+        background: linear-gradient( to bottom, #ed4545 0%, #ed4545 45%, #172448 45%, #172448 55%, white 55%, white 100% );
+    }
+
+        .delete-pokeball::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 15px solid #172448;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    .delete-left-pokeball {
+        left: -130px;
+        top: 250px;
+        transform: rotate(25deg);
+    }
+
+    .delete-right-pokeball {
+        right: -100px;
+        bottom: -100px;
+        transform: rotate(-25deg);
+    }
+
+    .delete-page-footer {
+        text-align: center;
+        color: #99a4b9;
+        font-size: 12px;
+        margin-top: 35px;
+        position: relative;
+        z-index: 2;
+    }
+
+    @@keyframes delete-floating {
+
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-12px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    @@media (max-width: 1000px) {
+
+        .delete-page {
+            padding: 25px 40px;
+        }
+
+        .delete-page-decoration {
+            display: none;
+        }
+
+        .delete-showcase {
+            padding: 30px;
+        }
+
+        .delete-form-section {
+            padding: 45px 30px;
+        }
+
+        .delete-showcase-title {
+            font-size: 33px;
+        }
+    }
+
+    @@media (max-width: 750px) {
+
+        .delete-page {
+            padding: 15px;
+        }
+
+        .delete-container {
+            grid-template-columns: 1fr;
+        }
+
+        .delete-header-note {
+            display: none;
+        }
+
+        .delete-brand {
+            font-size: 18px;
+        }
+
+        .delete-pokemon-scene {
+            height: 210px;
+        }
+
+        .delete-showcase {
+            padding: 30px;
+        }
+
+        .delete-form-section {
+            padding: 40px 30px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+
+        .delete-pikachu,
+        .delete-eevee,
+        .delete-side-pokemon {
+            animation: none;
+        }
+
+        .delete-account-button {
+            transition: none;
+        }
+    }
+</style>

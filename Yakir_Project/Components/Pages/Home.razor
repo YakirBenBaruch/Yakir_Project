@@ -1,275 +1,186 @@
 ﻿@page "/HomePage"
+
+@* הגדרת כתובת דף הבית וייבוא המחלקות הדרושות לשימוש בפרויקט *@
+
 @using Yakir_Project
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
 
-<PageTitle>Pokémon Marketplace</PageTitle>
+<div class="operations">
 
-<div class="market-page">
+    @* קליטת פרטי הפוקימון החדש וקישורם לתכונות של העצם addPokemon *@
 
-    <div class="pokemon-decoration">
+    <section class="operation-card add-card">
 
-        <img class="floating-card card-one"
-             src="https://images.pokemontcg.io/base1/58.png" />
+        <h2>Add Pokémon</h2>
 
-        <img class="floating-card card-two"
-             src="https://images.pokemontcg.io/base1/4.png" />
+        <label>Pokémon Name</label>
 
-        <img class="floating-card card-three"
-             src="https://images.pokemontcg.io/base1/2.png" />
+        <input type="text"
+               @bind="addPokemon.pokemonName"
+               placeholder="Example: Pikachu" />
 
-        <img class="floating-card card-four"
-             src="https://images.pokemontcg.io/base1/10.png" />
+        <label>Pokémon Type</label>
 
-        <img class="pokemon-character pikachu"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" />
+        <input type="text"
+               @bind="addPokemon.pokemonType"
+               placeholder="Example: Electric" />
 
-        <img class="pokemon-character charizard"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" />
+        <label>Pokémon Color</label>
 
-        <img class="pokemon-character bulbasaur"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" />
+        <input type="text"
+               @bind="addPokemon.pokemonColor"
+               placeholder="Example: Yellow" />
 
-        <img class="pokemon-character squirtle"
-             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" />
+        <label>Customer ID</label>
 
-        <div class="pokeball ball-one"></div>
-        <div class="pokeball ball-two"></div>
+        <input type="number"
+               @bind="addPokemon.customerId" />
 
-    </div>
+        @* הפעלת פעולת ההוספה בעת לחיצה על הכפתור וחסימתו בזמן ביצוע הפעולה *@
 
-    <header class="market-header">
+        <button class="action-button add-button"
+                @onclick="HandleInsert"
+                disabled="@isSubmitting">
 
-        <div class="brand">
+            Add Pokémon
 
-            <span class="brand-icon">⚡</span>
+        </button>
 
-            Yad2 <span>Pokémon Card</span>
+        @* הצגת ההודעה שהתקבלה ממחלקת Pokemon לאחר ניסיון ההוספה *@
 
-        </div>
-
-        <span class="header-note">
-            The Collector's Marketplace
-        </span>
-
-    </header>
-
-    <section class="hero">
-
-        <div class="tag">
-            COLLECT • TRADE • DISCOVER
-        </div>
-
-        <h1>
-            Welcome to the
-            <span>Pokémon Marketplace</span>
-        </h1>
-
-        <p>
-            Build your legendary collection.
-            Add, update and manage your Pokémon cards.
-        </p>
-
-        <div class="hero-pokemon">
-
-            <img class="hero-pikachu"
-                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" />
-
-            <img class="hero-charizard"
-                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" />
-
-        </div>
+        @if (addPokemon.msg != "")
+        {
+            <div class="message-box">
+                @addPokemon.msg
+            </div>
+        }
 
     </section>
 
-    <div class="section-heading">
+    @* קליטת מזהה הפוקימון שאותו רוצים לעדכן והפרטים החדשים שיישמרו במסד הנתונים *@
 
-        <h2>Manage your collection</h2>
+    <section class="operation-card update-card">
 
-        <p>Choose an action and build your Pokémon collection.</p>
+        <h2>Update Pokémon</h2>
 
-    </div>
+        <label>Pokémon ID</label>
 
-    <div class="operations">
+        <input type="number"
+               @bind="updatePokemon.pokemonId" />
 
+        <label>New Name</label>
 
-        <section class="operation-card add-card">
+        <input type="text"
+               @bind="updatePokemon.pokemonName"
+               placeholder="Enter new name" />
 
-            <img class="card-mascot"
-                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" />
+        <label>New Type</label>
 
-            <div class="operation-icon add-icon">＋</div>
+        <input type="text"
+               @bind="updatePokemon.pokemonType"
+               placeholder="Enter new type" />
 
-            <h2>Add Pokémon</h2>
+        <label>New Color</label>
 
-            <p>Add a new Pokémon to your collection.</p>
+        <input type="text"
+               @bind="updatePokemon.pokemonColor"
+               placeholder="Enter new color" />
 
-            <label>Pokémon Name</label>
+        <label>Customer ID</label>
 
-            <input type="text"
-                   @bind="addPokemon.pokemonName"
-                   placeholder="Example: Pikachu" />
+        <input type="number"
+               @bind="updatePokemon.customerId" />
 
-            <label>Pokémon Type</label>
+        @* הפעלת פעולת העדכון באמצעות הפרטים שנשמרו בעצם updatePokemon *@
 
-            <input type="text"
-                   @bind="addPokemon.pokemonType"
-                   placeholder="Example: Electric" />
+        <button class="action-button update-button"
+                @onclick="HandleUpdate"
+                disabled="@isSubmitting">
 
-            <label>Pokémon Color</label>
+            Update Pokémon
 
-            <input type="text"
-                   @bind="addPokemon.pokemonColor"
-                   placeholder="Example: Yellow" />
+        </button>
 
-            <label>Customer ID</label>
+        @* הצגת ההודעה שהתקבלה לאחר ביצוע פעולת העדכון *@
 
-            <input type="number"
-                   @bind="addPokemon.customerId" />
-
-            <button class="action-button add-button"
-                    @onclick="HandleInsert"
-                    disabled="@isSubmitting">
-
-                Add Pokémon
-
-            </button>
-
-            @if (addPokemon.msg != "")
-            {
-                <div class="message-box">
-                    @addPokemon.msg
-                </div>
-            }
-
-        </section>
-
-
-        <section class="operation-card update-card">
-
-            <img class="card-mascot"
-                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" />
-
-            <div class="operation-icon update-icon">✎</div>
-
-            <h2>Update Pokémon</h2>
-
-            <p>Change the details of an existing Pokémon.</p>
-
-            <label>Pokémon ID</label>
-
-            <input type="number"
-                   @bind="updatePokemon.pokemonId" />
-
-            <label>New Name</label>
-
-            <input type="text"
-                   @bind="updatePokemon.pokemonName"
-                   placeholder="Enter new name" />
-
-            <label>New Type</label>
-
-            <input type="text"
-                   @bind="updatePokemon.pokemonType"
-                   placeholder="Enter new type" />
-
-            <label>New Color</label>
-
-            <input type="text"
-                   @bind="updatePokemon.pokemonColor"
-                   placeholder="Enter new color" />
-
-            <label>Customer ID</label>
-
-            <input type="number"
-                   @bind="updatePokemon.customerId" />
-
-            <button class="action-button update-button"
-                    @onclick="HandleUpdate"
-                    disabled="@isSubmitting">
-
-                Update Pokémon
-
-            </button>
-
-            @if (updatePokemon.msg != "")
-            {
-                <div class="message-box">
-                    @updatePokemon.msg
-                </div>
-            }
-
-        </section>
-
-
-        <section class="operation-card delete-card">
-
-            <img class="card-mascot"
-                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" />
-
-            <div class="operation-icon delete-icon">✕</div>
-
-            <h2>Delete Pokémon</h2>
-
-            <p>Remove a Pokémon from your collection.</p>
-
-            <label>Pokémon ID</label>
-
-            <input type="number"
-                   @bind="deletePokemon.pokemonId" />
-
-            <div class="delete-warning">
-
-                ⚠ This action will permanently remove
-                the Pokémon from your collection.
-
+        @if (updatePokemon.msg != "")
+        {
+            <div class="message-box">
+                @updatePokemon.msg
             </div>
+        }
 
-            <button class="action-button delete-button"
-                    @onclick="HandleDelete"
-                    disabled="@isSubmitting">
+    </section>
 
-                Delete Pokémon
+    @* קליטת המזהה הייחודי של הפוקימון שאותו המשתמש מעוניין למחוק *@
 
-            </button>
+    <section class="operation-card delete-card">
 
-            @if (deletePokemon.msg != "")
-            {
-                <div class="message-box">
-                    @deletePokemon.msg
-                </div>
-            }
+        <h2>Delete Pokémon</h2>
 
-        </section>
+        <label>Pokémon ID</label>
 
-    </div>
+        <input type="number"
+               @bind="deletePokemon.pokemonId" />
 
-    <footer class="market-footer">
+        <div class="delete-warning">
 
-        ⚡ © 2026 Yad2 Pokémon Card. Made for collectors.
+            ⚠ This action will permanently remove
+            the Pokémon from your collection.
 
-    </footer>
+        </div>
+
+        @* הפעלת פעולת המחיקה בעת לחיצה על הכפתור *@
+
+        <button class="action-button delete-button"
+                @onclick="HandleDelete"
+                disabled="@isSubmitting">
+
+            Delete Pokémon
+
+        </button>
+
+        @* הצגת ההודעה שהתקבלה לאחר ביצוע פעולת המחיקה *@
+
+        @if (deletePokemon.msg != "")
+        {
+            <div class="message-box">
+                @deletePokemon.msg
+            </div>
+        }
+
+    </section>
 
 </div>
 
 @code
 {
+    // יצירת שלושה עצמים נפרדים מסוג Pokemon, כאשר כל עצם משמש לפעולה אחרת מול מסד הנתונים
+
     private Pokemon addPokemon = new Pokemon();
     private Pokemon updatePokemon = new Pokemon();
     private Pokemon deletePokemon = new Pokemon();
 
+
     private bool isSubmitting = false;
+
+    // פעולה אסינכרונית האחראית על הוספת פוקימון חדש למסד הנתונים
 
     private async Task HandleInsert()
     {
+
         isSubmitting = true;
 
         addPokemon.msg = "";
+
 
         await addPokemon.INSERT();
 
         isSubmitting = false;
     }
+
+    // פעולה אסינכרונית האחראית על עדכון פרטי פוקימון קיים במסד הנתונים
 
     private async Task HandleUpdate()
     {
@@ -282,6 +193,8 @@
         isSubmitting = false;
     }
 
+    // פעולה אסינכרונית האחראית על מחיקת פוקימון ממסד הנתונים
+
     private async Task HandleDelete()
     {
         isSubmitting = true;
@@ -293,678 +206,3 @@
         isSubmitting = false;
     }
 }
-
-<style>
-
-    .market-page * {
-        box-sizing: border-box;
-    }
-
-    .market-page {
-        min-height: 100vh;
-        position: relative;
-        overflow: hidden;
-        isolation: isolate;
-        padding: 25px 110px;
-        background: radial-gradient(circle at center, #ffffff, #e0e7f8);
-        font-family: 'Segoe UI', Arial, sans-serif;
-        color: #162345;
-    }
-
-
-    .market-header {
-        max-width: 1200px;
-        margin: auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 0 25px;
-        position: relative;
-        z-index: 2;
-    }
-
-    .brand {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        font-size: 23px;
-        font-weight: 800;
-        color: #14264d;
-    }
-
-        .brand span:not(.brand-icon) {
-            color: #4465d9;
-        }
-
-    .brand-icon {
-        background: #ffcf3e;
-        padding: 10px;
-        border-radius: 13px;
-    }
-
-    .header-note {
-        font-size: 13px;
-        color: #7c879e;
-    }
-
-
-    .hero {
-        max-width: 1200px;
-        min-height: 290px;
-        margin: auto;
-        position: relative;
-        overflow: hidden;
-        z-index: 2;
-        background: linear-gradient(145deg, #12295e, #0a1535);
-        border-radius: 28px;
-        padding: 45px;
-        padding-right: 370px;
-        color: white;
-        box-shadow: 0 15px 35px rgba(20, 38, 77, 0.20);
-    }
-
-    .tag {
-        display: inline-block;
-        padding: 9px 15px;
-        border-radius: 20px;
-        background: rgba(255, 207, 57, 0.13);
-        color: #ffcf3e;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-        font-weight: 800;
-        margin: 22px 0 15px;
-        position: relative;
-        z-index: 3;
-    }
-
-        .hero h1 span {
-            display: block;
-            color: #ffcf3e;
-        }
-
-    .hero p {
-        color: #b6c5e5;
-        font-size: 15px;
-        line-height: 1.8;
-        position: relative;
-        z-index: 3;
-    }
-
-
-    .hero-pokemon {
-        position: absolute;
-        right: 10px;
-        bottom: 0;
-        width: 360px;
-        height: 280px;
-    }
-
-    .hero-pikachu {
-        position: absolute;
-        width: 200px;
-        bottom: 0;
-        left: 0;
-        z-index: 2;
-        animation: floating 4s ease-in-out infinite;
-    }
-
-    .hero-charizard {
-        position: absolute;
-        width: 280px;
-        bottom: 0;
-        right: -15px;
-        animation: floating 5s ease-in-out infinite;
-    }
-
-
-    .section-heading {
-        max-width: 1200px;
-        margin: 40px auto 30px;
-        position: relative;
-        z-index: 2;
-    }
-
-        .section-heading h2 {
-            font-size: 27px;
-            font-weight: 800;
-            color: #14264d;
-            margin-bottom: 7px;
-        }
-
-        .section-heading p {
-            font-size: 14px;
-            color: #8490a7;
-        }
-
-
-    .operations {
-        max-width: 1200px;
-        margin: auto;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 22px;
-        align-items: stretch;
-        position: relative;
-        z-index: 2;
-    }
-
-    .operation-card {
-        position: relative;
-        border-radius: 18px;
-        padding: 22px;
-        min-width: 0;
-        border: 1px solid;
-        border-top-width: 4px;
-        display: flex;
-        flex-direction: column;
-        isolation: isolate;
-        transition: 0.25s;
-    }
-
-        .operation-card:hover {
-            transform: translateY(-4px);
-        }
-
-
-    .add-card {
-        background: linear-gradient( 145deg, #f3fbe9, #e2f2ce, #c8e5a9 );
-        border-color: #8bb76a;
-        box-shadow: 0 7px 0 #7da85f, 0 15px 25px rgba(65, 100, 50, 0.15);
-    }
-
-
-    .update-card {
-        background: linear-gradient( 145deg, #f0f8ff, #dfedff, #bfdcff );
-        border-color: #80b0e0;
-        box-shadow: 0 7px 0 #6598ce, 0 15px 25px rgba(50, 100, 160, 0.15);
-    }
-
-
-    .delete-card {
-        background: linear-gradient( 145deg, #fff8ee, #ffead5, #ffd4b4 );
-        border-color: #e5a477;
-        box-shadow: 0 7px 0 #d58b60, 0 15px 25px rgba(180, 90, 40, 0.15);
-    }
-
-
-    .operation-card::before {
-        content: "";
-        position: absolute;
-        inset: 6px;
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        border-radius: 12px;
-        pointer-events: none;
-        z-index: -1;
-    }
-
-
-    .operation-card::after {
-        content: "";
-        position: absolute;
-        width: 180px;
-        height: 180px;
-        right: 10px;
-        bottom: 65px;
-        border: 15px solid rgba(255, 255, 255, 0.4);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: -1;
-    }
-
-
-    .card-mascot {
-        position: absolute;
-        width: 84px;
-        height: 84px;
-        object-fit: contain;
-        right: 10px;
-        top: -30px;
-        pointer-events: none;
-        filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.2));
-    }
-
-
-    .operation-icon {
-        width: 39px;
-        height: 39px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        font-weight: bold;
-        margin-bottom: 13px;
-        color: white;
-        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.3);
-    }
-
-    .add-icon {
-        background: #558c42;
-    }
-
-    .update-icon {
-        background: #367ab7;
-    }
-
-    .delete-icon {
-        background: #cd6940;
-    }
-
-
-    .operation-card h2 {
-        font-size: 21px;
-        font-weight: 800;
-        margin: 0 0 6px;
-    }
-
-    .add-card h2 {
-        color: #365b29;
-    }
-
-    .update-card h2 {
-        color: #245581;
-    }
-
-    .delete-card h2 {
-        color: #934523;
-    }
-
-    .operation-card p {
-        color: #526478;
-        font-size: 13px;
-        line-height: 1.5;
-        min-height: 40px;
-        margin: 0 0 16px;
-        padding-bottom: 12px;
-        border-bottom: 1px dashed rgba(0, 0, 0, 0.18);
-    }
-
-
-    .operation-card label {
-        display: block;
-        font-size: 12px;
-        font-weight: 700;
-        margin-bottom: 5px;
-    }
-
-    .add-card label {
-        color: #41613a;
-    }
-
-    .update-card label {
-        color: #315e8b;
-    }
-
-    .delete-card label {
-        color: #9b5639;
-    }
-
-    .operation-card input {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        height: 41px;
-        margin-bottom: 13px;
-        padding: 0 12px;
-        border: 1px solid;
-        border-radius: 9px;
-        background: rgba(255, 255, 255, 0.85);
-        color: #17294b;
-        font-size: 13px;
-        outline: none;
-        transition: 0.2s;
-        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.035);
-    }
-
-    .add-card input {
-        border-color: #b7d59e;
-    }
-
-    .update-card input {
-        border-color: #b5d4ed;
-    }
-
-    .delete-card input {
-        border-color: #e8c4aa;
-    }
-
-    .operation-card input::placeholder {
-        color: #8490a7;
-    }
-
-    .operation-card input:focus {
-        background: white;
-    }
-
-    .add-card input:focus {
-        border-color: #558c42;
-        box-shadow: 0 0 0 3px rgba(85, 140, 66, 0.13);
-    }
-
-    .update-card input:focus {
-        border-color: #367ab7;
-        box-shadow: 0 0 0 3px rgba(54, 122, 183, 0.13);
-    }
-
-    .delete-card input:focus {
-        border-color: #cd6940;
-        box-shadow: 0 0 0 3px rgba(205, 105, 64, 0.13);
-    }
-
-
-    .action-button {
-        width: 100%;
-        min-height: 44px;
-        margin-top: auto;
-        padding: 9px 10px;
-        border: none;
-        border-radius: 9px;
-        font-size: 13px;
-        font-weight: 800;
-        cursor: pointer;
-        transition: 0.2s;
-        color: white;
-    }
-
-    .add-button {
-        background: linear-gradient( to bottom, #61994b, #477537 );
-        box-shadow: 0 4px 0 #365b29;
-    }
-
-    .update-button {
-        background: linear-gradient( to bottom, #438bc9, #28679e );
-        box-shadow: 0 4px 0 #245581;
-    }
-
-    .delete-button {
-        background: linear-gradient( to bottom, #d4784c, #b4512d );
-        box-shadow: 0 4px 0 #934523;
-    }
-
-    .action-button:hover {
-        filter: brightness(1.08);
-        transform: translateY(-2px);
-    }
-
-    .action-button:active {
-        transform: translateY(3px);
-        box-shadow: none;
-    }
-
-    .action-button:disabled {
-        opacity: 0.6;
-        cursor: wait;
-        transform: none;
-    }
-
-
-    .delete-warning {
-        background: rgba(255, 255, 255, 0.55);
-        border: 1px solid #e8b28f;
-        border-radius: 9px;
-        padding: 12px;
-        color: #994522;
-        font-size: 12px;
-        line-height: 1.6;
-        margin-bottom: 18px;
-    }
-
-    .operation-card .message-box {
-        width: 100%;
-        margin: 12px 0 0;
-        padding: 11px;
-        font-size: 12px;
-        overflow-wrap: anywhere;
-        background: rgba(255, 255, 255, 0.85);
-    }
-
-
-    .pokemon-decoration {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-        z-index: 0;
-    }
-
-
-    .floating-card {
-        position: absolute;
-        width: 160px;
-        border-radius: 10px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-    }
-
-    .card-one {
-        top: 100px;
-        left: -70px;
-        transform: rotate(25deg);
-    }
-
-    .card-two {
-        top: 360px;
-        right: -65px;
-        transform: rotate(-25deg);
-    }
-
-    .card-three {
-        top: 650px;
-        left: -65px;
-        transform: rotate(18deg);
-    }
-
-    .card-four {
-        bottom: 65px;
-        right: -65px;
-        transform: rotate(-20deg);
-    }
-
-
-    .pokemon-character {
-        position: absolute;
-        width: 170px;
-        object-fit: contain;
-        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.15));
-    }
-
-    .pikachu {
-        top: 330px;
-        left: -65px;
-        transform: rotate(20deg);
-    }
-
-    .charizard {
-        top: 90px;
-        right: -95px;
-        width: 230px;
-        transform: rotate(-15deg);
-    }
-
-    .bulbasaur {
-        bottom: 50px;
-        left: -65px;
-    }
-
-    .squirtle {
-        top: 650px;
-        right: -65px;
-        transform: rotate(-15deg);
-    }
-
-
-    .pokeball {
-        position: absolute;
-        width: 350px;
-        height: 350px;
-        border: 18px solid #172448;
-        border-radius: 50%;
-        background: linear-gradient( to bottom, #ed4545 0%, #ed4545 45%, #172448 45%, #172448 55%, white 55%, white 100% );
-        opacity: 0.07;
-    }
-
-        .pokeball::after {
-            content: "";
-            position: absolute;
-            width: 90px;
-            height: 90px;
-            background: white;
-            border: 18px solid #172448;
-            border-radius: 50%;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-    .ball-one {
-        top: 300px;
-        left: -160px;
-        transform: rotate(-25deg);
-    }
-
-    .ball-two {
-        bottom: 0;
-        right: -160px;
-        transform: rotate(25deg);
-    }
-
-
-    .message-box {
-        max-width: 1200px;
-        margin: 25px auto;
-        background: white;
-        border-left: 5px solid #4465d9;
-        padding: 18px;
-        border-radius: 12px;
-        color: #14264d;
-        font-weight: 700;
-        text-align: center;
-        position: relative;
-        z-index: 2;
-    }
-
-
-    .market-footer {
-        text-align: center;
-        color: #8490a7;
-        font-size: 12px;
-        margin-top: 40px;
-        padding-bottom: 15px;
-        position: relative;
-        z-index: 2;
-    }
-
-
-    @@keyframes floating {
-
-        0% {
-            transform: translateY(0);
-        }
-
-        50% {
-            transform: translateY(-12px);
-        }
-
-        100% {
-            transform: translateY(0);
-        }
-    }
-
-
-    @@media (max-width: 1200px) {
-
-        .market-page {
-            padding: 25px 60px;
-        }
-
-        .floating-card {
-            width: 115px;
-        }
-
-        .pokemon-character {
-            width: 120px;
-        }
-
-        .operations {
-            grid-template-columns: repeat(2, 1fr);
-            row-gap: 60px;
-        }
-    }
-
-    @@media (max-width: 900px) {
-
-        .market-page {
-            padding: 25px;
-        }
-
-        .pokemon-decoration {
-            display: none;
-        }
-
-        .hero {
-            padding-right: 260px;
-        }
-
-        .hero-pokemon {
-            width: 260px;
-        }
-
-        .hero-pikachu {
-            width: 140px;
-        }
-
-        .hero-charizard {
-            width: 200px;
-        }
-
-        .hero h1 {
-            font-size: 30px;
-        }
-    }
-
-    @@media (max-width: 700px) {
-
-        .market-page {
-            padding: 15px;
-        }
-
-        .operations {
-            grid-template-columns: 1fr;
-            row-gap: 60px;
-        }
-
-        .hero {
-            padding: 25px;
-            padding-bottom: 210px;
-        }
-
-        .hero-pokemon {
-            height: 200px;
-        }
-
-        .hero h1 {
-            font-size: 27px;
-        }
-
-        .header-note {
-            display: none;
-        }
-
-        .brand {
-            font-size: 18px;
-        }
-    }
-
-    @@media (prefers-reduced-motion: reduce) {
-
-        .hero-pikachu,
-        .hero-charizard {
-            animation: none;
-        }
-    }
-
-</style>

@@ -1,4 +1,7 @@
 ﻿@page "/Register"
+
+@* ייבוא המחלקות הדרושות, הגדרת אחסון זמני של פרטי המשתמש ואפשרות מעבר בין דפים באתר *@
+
 @using Yakir_Project
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @inject ProtectedSessionStorage REGISTER
@@ -7,6 +10,8 @@
 <PageTitle>Sign Up - Yad2 Pokémon Card</PageTitle>
 
 <div class="signup-page">
+
+    @* יצירת קישוטים בצדי הדף באמצעות תמונות של פוקימונים ואלמנטים המשמשים לאפקטים שונים בעת מעבר עם העכבר *@
 
     <div class="signup-page-decoration">
 
@@ -51,6 +56,8 @@
                  alt="Venusaur" />
 
         </div>
+
+        @* המשך הצגת הפוקימונים בצדי הדף, כאשר לכל פוקימון מוגדר אפקט המתאים לסוג הכוח שלו *@
 
         <div class="floating-pokemon psychic-pokemon mew-decoration">
 
@@ -100,6 +107,8 @@
 
     </div>
 
+    @* יצירת החלק העליון של הדף, הכולל את שם האתר, הלוגו והטקסט המתאר את מטרת האתר *@
+
     <header class="signup-header">
 
         <div class="signup-brand">
@@ -115,6 +124,8 @@
         </span>
 
     </header>
+
+    @* יצירת המבנה המרכזי של הדף, המחולק לאזור תצוגה של האתר ולאזור ההרשמה *@
 
     <main class="signup-layout">
 
@@ -135,6 +146,8 @@
                 card collectors. Find rare cards, discover
                 new collections and start trading today.
             </p>
+
+            @* יצירת תצוגה של קלפי פוקימון הכוללת צד קדמי, צד אחורי, מידע על הקלף ותמונות של פוקימונים לצורך העיצוב *@
 
             <div class="signup-card-scene">
 
@@ -200,6 +213,8 @@
 
         </section>
 
+        @* יצירת אזור ההרשמה המכיל כותרת, הסבר למשתמש ושדות להזנת הפרטים האישיים שלו *@
+
         <section class="signup-form-section">
 
             <div class="signup-form-heading">
@@ -217,6 +232,8 @@
                 </p>
 
             </div>
+
+            @* בעת שליחת הטופס מופעלת הפעולה register, וביטול פעולת ברירת המחדל מונע מהדף להיטען מחדש *@
 
             <form @onsubmit="register"
                   @onsubmit:preventDefault="true">
@@ -237,6 +254,8 @@
                            required />
 
                 </div>
+
+                @* שדות הקלט מקושרים למשתנים באמצעות bind, כך שהפרטים שהמשתמש מזין נשמרים במשתנים המתאימים בקוד *@
 
                 <div class="signup-form-field">
 
@@ -272,6 +291,8 @@
 
                 </div>
 
+                @* כפתור ההרשמה נחסם בזמן ביצוע הפעולה ומציג טקסט מתאים כדי למנוע לחיצות חוזרות עד לסיום ההרשמה *@
+
                 <button class="signup-button"
                         type="submit"
                         disabled="@isSubmitting">
@@ -288,6 +309,8 @@
                 </button>
 
             </form>
+
+            @* בדיקה האם קיימת הודעה להצגה. אם ההרשמה הצליחה מוצגת הודעת הצלחה וקישור לדף הבית, אחרת מוצגת הודעת שגיאה *@
 
             @if (message != "")
             {
@@ -317,6 +340,8 @@
                     </div>
                 }
             }
+
+            @* יצירת קישור לדף ההתחברות עבור משתמש שכבר יש לו חשבון, והצגת החלק התחתון של טופס ההרשמה *@
 
             <div class="signup-login-link">
 
@@ -358,6 +383,8 @@
     private bool isSubmitting = false;
     private string message = "";
 
+    // פעולה אסינכרונית המופעלת בעת שליחת טופס ההרשמה ומאפשרת להמתין לפעולות מול מסד הנתונים
+
     private async Task register()
     {
         isSubmitting = true;
@@ -366,42 +393,61 @@
 
         try
         {
+            // יצירת עצם חדש מסוג Customer שיכיל את פרטי המשתמש
+
             Customer c = new Customer();
+
+            // העברת הפרטים שהמשתמש הזין בטופס לתכונות של העצם
 
             c.customerName = customer_Name;
             c.customerEmail = customerEmail;
             c.customerPassword = customerPassword;
 
+            // הפעלת פעולת INSERT ממחלקת Customer לצורך הכנסת המשתמש למסד הנתונים והמתנה לסיום הפעולה
+
             await c.INSERT();
 
             if (c.msg == "Customer Inserted Successfully")
             {
+                // שמירת שם המשתמש באחסון ה-Session תחת המפתח name כדי שיהיה ניתן לקרוא אותו בדפים אחרים
+
                 await REGISTER.SetAsync("name", customer_Name);
+
+                // עדכון המשתנה המציין שההרשמה הסתיימה בהצלחה
 
                 registered = true;
 
-                message = "Account created successfully! Welcome "
-                          + customer_Name + "!";
+                message = "Account created successfully! Welcome " + customer_Name + "!";
+                          
+                // העברת המשתמש באופן אוטומטי לדף הבית לאחר הרשמה מוצלחת
 
                 navigationManager.NavigateTo("/HomePage");
             }
             else
             {
+
                 registered = false;
                 message = c.msg;
             }
         }
+
+        // טיפול בשגיאה שהתרחשה במהלך ביצוע הפעולה והעברת הודעת השגיאה למשתמש
+
         catch (Exception ex)
         {
             registered = false;
             message = ex.Message;
         }
 
+        // סימון שפעולת ההרשמה הסתיימה, כך שכפתור ההרשמה יכול לחזור להיות פעיל
+
         isSubmitting = false;
     }
 }
 
 <style>
+
+    /* הגדרת העיצוב הכללי של הדף, כולל צבע הרקע, סוג הכתב, המרווחים, שכבות התצוגה ומיקום הכותרת העליונה של האתר */
 
     * {
         box-sizing: border-box;
@@ -453,6 +499,8 @@
         .signup-brand .signup-brand-title {
             color: #4465d9;
         }
+
+    /* עיצוב הלוגו והמבנה המרכזי של הדף, חלוקתו לשתי עמודות והגדרת הרקע הכחול של אזור התצוגה */
 
     .signup-brand-icon {
         background: #ffce3c;
@@ -509,6 +557,8 @@
         letter-spacing: 1.5px;
     }
 
+    /* עיצוב הכותרת והתיאור באזור התצוגה, והגדרת הגודל, המיקום, הצבעים והמסגרת של קלפי הפוקימון */
+
     .signup-showcase-title {
         max-width: 430px;
         font-size: 46px;
@@ -563,6 +613,8 @@
         box-shadow: 0 0 0 8px #1d397d;
     }
 
+    /* עיצוב הצד הקדמי של הקלף, כולל זווית הסיבוב שלו, צבע הרקע, חלוקת התוכן, סמל הברק, פרטי הקלף ודירוג הכוכבים */
+
     .pokemon-card-front {
         left: 175px;
         top: 8px;
@@ -612,6 +664,8 @@
         text-align: right;
     }
 
+    /* הגדרת המיקום והגודל של תמונות הפוקימונים ליד הקלפים, והתחלת עיצוב אזור טופס ההרשמה בצדו הימני של הדף */
+
     .showcase-pokemon {
         position: absolute;
         pointer-events: none;
@@ -659,6 +713,8 @@
         font-weight: 800;
         letter-spacing: 1px;
     }
+
+    /* עיצוב הכותרות ושדות הקלט בטופס ההרשמה, כולל המרווחים, צבעי הטקסט והדגשת השדה כאשר המשתמש לוחץ עליו */
 
     .signup-form-title {
         margin: 16px 0 8px;
@@ -709,6 +765,8 @@
             color: #a5aec0;
         }
 
+    /* עיצוב כפתורי ההרשמה והמעבר לדף הבית, כולל שינוי צבע והוספת אפקט תנועה במעבר עם העכבר ושינוי המראה כאשר כפתור ההרשמה חסום */
+
     .signup-button {
         width: 100%;
         height: 52px;
@@ -755,6 +813,8 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 15px rgba(68, 101, 217, 0.25);
         }
+
+    /* עיצוב הודעות ההצלחה והשגיאה באמצעות צבעים שונים, עיצוב הקישור לדף ההתחברות והחלק התחתון של טופס ההרשמה */
 
     .signup-status {
         margin-top: 18px;
@@ -808,6 +868,8 @@
         margin-right: 5px;
     }
 
+    /* עיצוב החלק התחתון של הדף והגדרת האנימציה המשותפת לפוקימונים המרחפים, כולל שינוי המיקום והגודל במעבר עם העכבר */
+
     .signup-page-footer {
         max-width: 1150px;
         margin: 25px auto 0;
@@ -858,6 +920,8 @@
         animation-delay: -2s;
     }
 
+    /* הגדרת המיקום, הגודל והשהיית האנימציה של כל פוקימון בנפרד, וכן הגדרת שכבת האפקטים שמוסתרת עד למעבר עם העכבר */
+
     .venusaur-decoration {
         left: 25px;
         bottom: 65px;
@@ -906,6 +970,8 @@
         display: block;
     }
 
+    /* הצגת האפקטים במעבר עם העכבר ויצירת אפקט החשמל של פיקאצ'ו באמצעות צורות ברק בצבע צהוב, מיקום וזוהר */
+
     .floating-pokemon:hover .pokemon-effect {
         opacity: 1;
         transform: scale(1.05);
@@ -953,6 +1019,8 @@
     .floating-pokemon.electric-pokemon:hover .floating-pokemon-image {
         filter: drop-shadow(0 0 18px rgba(255, 220, 80, 0.95));
     }
+
+    /* יצירת אפקט המים של בלסטויז באמצעות טיפות כחולות בגדלים ובמיקומים שונים, והתחלת יצירת אפקט העלים של ונוזאור */
 
     .water-drop {
         background: radial-gradient( circle at 30% 30%, #eaf9ff, #7fd0ff 70%, #3aa3f5 );
@@ -1003,6 +1071,8 @@
         transform: rotate(-35deg);
     }
 
+    /* המשך עיצוב אפקט העלים ויצירת אפקט האש של צ'אריזארד באמצעות צורות המדמות להבות, מעברי צבע ואפקט זוהר */
+
     .grass-top-leaf {
         right: 18px;
         top: 20px;
@@ -1051,6 +1121,8 @@
     .floating-pokemon.fire-pokemon:hover .floating-pokemon-image {
         filter: drop-shadow(0 0 18px rgba(255, 116, 47, 0.95));
     }
+
+    /* יצירת אפקט הכוח של מיו באמצעות טבעות סגולות בגדלים שונים, והגדרת אפקט האנרגיה של גנגר באמצעות צורות מעוגלות ומטושטשות */
 
     .psychic-ring {
         border: 3px solid rgba(246, 155, 255, 0.95);
@@ -1104,6 +1176,8 @@
         top: 12px;
     }
 
+    /* השלמת אפקט האנרגיה של גנגר ויצירת כדורי הפוקימון המשמשים כקישוטים שקופים בצדי עמוד ההרשמה */
+
     .ghost-bottom-energy {
         width: 52px;
         height: 52px;
@@ -1148,6 +1222,8 @@
         bottom: 40px;
     }
 
+    /* הגדרת שלבי אנימציית הריחוף של הפוקימונים והתאמת גודל הקישוטים לרוחב המסך, כולל הסתרתם במסכים קטנים יותר */
+
     @@keyframes signup-pokemon-floating {
 
         0% {
@@ -1187,6 +1263,8 @@
             display: none;
         }
     }
+
+    /* התאמת הדף לטלפונים ולמסכים קטנים באמצעות מעבר לעמודה אחת, שינוי המרווחים והקטנת הטקסט, וכן הפחתת אנימציות בהתאם להגדרות המשתמש */
 
     @@media (max-width: 800px) {
 
