@@ -1,106 +1,238 @@
 ﻿@page "/"
-@page "/Login"
-
-@* הגדרת דף ההתחברות כדף הראשון באתר *@
 
 @using Yakir_Project
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
-
-@* הגדרת Session לשמירת פרטי המשתמש ואפשרות ניווט בין דפים *@
-
 @inject ProtectedSessionStorage LOGIN
 @inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
 
-@* הפעלת פעולת ההתחברות בעת שליחת הטופס ללא טעינה מחדש של הדף *@
+<PageTitle>Login - Yad2 Pokémon Card</PageTitle>
 
-<form @onsubmit="HandleLogin"
-      @onsubmit:preventDefault="true">
+<div class="login-page">
 
-    <div class="login-field">
+    <div class="login-decoration">
 
-        <label class="login-field-label">
-            Email Address
-        </label>
+        <img class="login-side-card upper-left-card"
+             src="https://images.pokemontcg.io/base1/58.png" />
 
-        @* קישור כתובת המייל שהוזנה לתכונה המתאימה בעצם customer *@
+        <img class="login-side-card upper-right-card"
+             src="https://images.pokemontcg.io/base1/4.png" />
 
-        <input class="login-field-input"
-               type="text"
-               @bind="customer.customerEmail"
-               placeholder="Enter your email"
-               autocomplete="username"
-               required />
+        <img class="login-side-card lower-left-card"
+             src="https://images.pokemontcg.io/base1/2.png" />
 
-    </div>
+        <img class="login-side-card lower-right-card"
+             src="https://images.pokemontcg.io/base1/10.png" />
 
-    <div class="login-field">
+        <img class="login-extra-pokemon blastoise"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png" />
 
-        <label class="login-field-label">
-            Password
-        </label>
+        <img class="login-extra-pokemon rayquaza"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" />
 
-        @* קישור הסיסמה שהוזנה לתכונה המתאימה בעצם customer *@
+        <img class="login-extra-pokemon venusaur"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png" />
 
-        <input class="login-field-input"
-               type="password"
-               @bind="customer.customerPassword"
-               placeholder="Enter your password"
-               autocomplete="current-password"
-               required />
+        <img class="login-extra-pokemon greninja"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png" />
+
+        <div class="login-pokeball left-edge-pokeball"></div>
+        <div class="login-pokeball bottom-right-pokeball"></div>
+        <div class="login-pokeball left-background-pokeball"></div>
+        <div class="login-pokeball right-background-pokeball"></div>
 
     </div>
 
-    @* חסימת כפתור ההתחברות בזמן ביצוע הפעולה כדי למנוע לחיצות חוזרות *@
+    <header class="login-header">
 
-    <button class="login-button"
-            type="submit"
-            disabled="@isSubmitting">
+        <div class="login-brand">
 
-        @if (isSubmitting == true)
-        {
-            <span>Logging in...</span>
-        }
-        else
-        {
-            <span>Log in</span>
-        }
+            <span class="login-lightning-icon">⚡</span>
 
-    </button>
+            Yad2 <span class="login-brand-title">Pokémon Card</span>
 
-</form>
-
-@* הצגת הודעת הצלחה או שגיאה בהתאם לתוצאת ההתחברות *@
-
-@if (statusMessage != "")
-{
-    if (isSuccess == true)
-    {
-        <div class="login-success">
-            @statusMessage
         </div>
 
-        <a href="/HomePage"
-           class="login-continue-button">
-            Continue to Home Page →
-        </a>
-    }
-    else
-    {
-        <div class="login-error">
-            @statusMessage
-        </div>
-    }
-}
+        <span class="login-header-note">
+            The Collector's Marketplace
+        </span>
 
-@* מעבר לדף ההרשמה עבור משתמש שאין לו חשבון *@
+    </header>
 
-<div class="login-register-link">
+    <main class="login-container">
 
-    Don't have an account?
+        <section class="login-showcase">
 
-    <a class="login-register-anchor" href="/Register">
-        Create an account
-    </a>
+            <div class="login-tag">
+                COLLECT • TRADE • DISCOVER
+            </div>
+
+            <h1 class="login-showcase-title">
+                Welcome back,
+                <span class="login-trainer-title">Pokémon Trainer!</span>
+            </h1>
+
+            <p class="login-showcase-description">
+                Your legendary collection is waiting for you.
+                Log in and continue your Pokémon journey.
+            </p>
+
+            <div class="login-pokemon-scene">
+
+                <img class="login-pikachu login-scene-pokemon"
+                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" />
+
+                <img class="login-mew login-scene-pokemon"
+                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png" />
+
+            </div>
+
+            <div class="login-showcase-footer">
+                ✦ Discover rare cards &nbsp; ✦ Join collectors
+            </div>
+
+        </section>
+
+        <section class="login-form-section">
+
+            <img class="login-eevee"
+                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" />
+
+            <div class="login-welcome-badge">
+                WELCOME BACK!
+            </div>
+
+            <h2 class="login-form-title">
+                Log in to your account
+            </h2>
+
+            <p class="login-description">
+                Enter your details to continue.
+            </p>
+
+            @* הפעלת פעולת ההתחברות בעת שליחת הטופס ללא טעינה מחדש של הדף *@
+
+            <form @onsubmit="HandleLogin"
+                  @onsubmit:preventDefault="true">
+
+                <div class="login-field">
+
+                    <label class="login-field-label">
+                        Email Address
+                    </label>
+
+                    @* קישור כתובת המייל שהוזנה לתכונה המתאימה בעצם customer *@
+
+                    <input class="login-field-input"
+                           type="text"
+                           @bind="customer.customerEmail"
+                           placeholder="Enter your email"
+                           autocomplete="username"
+                           required />
+
+                </div>
+
+                <div class="login-field">
+
+                    <label class="login-field-label">
+                        Password
+                    </label>
+
+                    @* קישור הסיסמה שהוזנה לתכונה המתאימה בעצם customer *@
+
+                    <input class="login-field-input"
+                           type="password"
+                           @bind="customer.customerPassword"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required />
+
+                </div>
+
+                @* חסימת כפתור ההתחברות בזמן ביצוע הפעולה כדי למנוע לחיצות חוזרות *@
+
+                <button class="login-button"
+                        type="submit"
+                        disabled="@isSubmitting">
+
+                    @if (isSubmitting == true)
+                    {
+                        <span>Logging in...</span>
+                    }
+                    else
+                    {
+                        <span>Log in</span>
+                    }
+
+                </button>
+
+            </form>
+
+            @* הצגת הודעת הצלחה או שגיאה בהתאם לתוצאת ההתחברות *@
+
+            @if (statusMessage != "")
+            {
+                if (isSuccess == true)
+                {
+                    <div class="login-success">
+                        @statusMessage
+                    </div>
+
+                    <a href="/HomePage"
+                       class="login-continue-button">
+                        Continue to Home Page →
+                    </a>
+                }
+                else
+                {
+                    <div class="login-error">
+                        @statusMessage
+                    </div>
+                }
+            }
+
+            @* מעבר לדף ההרשמה עבור משתמש שאין לו חשבון *@
+
+            <div class="login-register-link">
+
+                Don't have an account?
+
+                <a class="login-register-anchor" href="/Register">
+                    Create an account
+                </a>
+
+            </div>
+
+            <div class="login-form-footer">
+                ⚡ Catch them all. Collect them all.
+            </div>
+
+            <div class="login-form-bottom-pokemon">
+
+                <img class="bottom-charmander"
+                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" />
+
+                <img class="bottom-jigglypuff"
+                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png" />
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="login-footer">
+        © 2026 Yad2 Pokémon Card. Made for collectors.
+    </footer>
+
+    <div class="login-bottom-collection">
+
+        <img class="login-collection-pokemon flareon"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png" />
+
+        <img class="login-collection-pokemon sylveon"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/700.png" />
+
+    </div>
 
 </div>
 
@@ -127,7 +259,7 @@
         {
             await LOGIN.SetAsync("name", customer.customerName);
 
-            statusMessage = "Login completed successfully! Welcome " + customer.customerName + "!";             
+            statusMessage = "Login completed successfully! Welcome " + customer.customerName + "!";
         }
         else
         {
@@ -137,3 +269,793 @@
         isSubmitting = false;
     }
 }
+
+<style>
+
+    /* עיצוב כללי של הדף, הרקע, הגופנים והכותרת העליונה של האתר */
+
+    .login-page * {
+        box-sizing: border-box;
+    }
+
+    .login-page {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 25px 110px;
+        background: radial-gradient(circle at center, #ffffff, #e0e7f8);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #162345;
+    }
+
+    .login-header {
+        max-width: 1150px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0 25px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .login-brand {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 23px;
+        font-weight: 800;
+        color: #14264d;
+    }
+
+        .login-brand .login-brand-title {
+            color: #4465d9;
+        }
+
+        .login-brand .login-lightning-icon {
+            background: #ffcf3e;
+            padding: 10px;
+            border-radius: 13px;
+        }
+
+    .login-page .login-header-note {
+        font-size: 13px;
+        color: #7c879e;
+    }
+
+
+    /* חלוקת הדף לשני חלקים ועיצוב אזור התצוגה השמאלי באמצעות רקע, צבעים וכותרות */
+
+    .login-container {
+        max-width: 1150px;
+        min-height: 620px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: white;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 20px 65px rgba(30, 52, 100, 0.14);
+    }
+
+    .login-showcase {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #12295e, #0a1535);
+        padding: 45px;
+        color: white;
+    }
+
+        .login-showcase::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            background: rgba(66, 112, 255, 0.15);
+            right: -170px;
+            bottom: -50px;
+        }
+
+    .login-tag {
+        display: inline-block;
+        padding: 9px 15px;
+        border-radius: 25px;
+        background: rgba(255, 207, 57, 0.13);
+        color: #ffdc6b;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .login-showcase .login-showcase-title {
+        position: relative;
+        font-size: 43px;
+        font-weight: 800;
+        line-height: 1.15;
+        margin: 27px 0 17px;
+    }
+
+        .login-showcase .login-showcase-title .login-trainer-title {
+            display: block;
+            color: #ffcf3e;
+        }
+
+    .login-showcase .login-showcase-description {
+        position: relative;
+        color: #b6c5e5;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+
+    /* הגדרת המיקום, הגודל ואנימציית הריחוף של דמויות הפוקימון בחלק השמאלי */
+
+    .login-pokemon-scene {
+        position: relative;
+        height: 310px;
+        margin-top: 15px;
+    }
+
+        .login-pokemon-scene .login-scene-pokemon {
+            object-fit: contain;
+            filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
+            pointer-events: none;
+        }
+
+    .login-charizard {
+        position: absolute;
+        width: 290px;
+        max-width: 65%;
+        right: -20px;
+        bottom: 0;
+        z-index: 2;
+        animation: login-floating 5s ease-in-out infinite;
+    }
+
+    .login-pikachu {
+        position: absolute;
+        width: 180px;
+        max-width: 40%;
+        left: 20%;
+        bottom: -5px;
+        z-index: 4;
+        animation: login-floating 4s ease-in-out infinite;
+    }
+
+    .login-mewtwo {
+        position: absolute;
+        width: 215px;
+        max-width: 48%;
+        left: -25px;
+        bottom: 30px;
+        z-index: 1;
+        animation: login-floating 6s ease-in-out infinite;
+    }
+
+    .login-mew {
+        position: absolute;
+        width: 125px;
+        max-width: 28%;
+        top: 0;
+        left: 40%;
+        z-index: 3;
+        animation: login-floating 3.5s ease-in-out infinite;
+    }
+
+    .login-showcase-footer {
+        position: relative;
+        color: #aebfe8;
+        font-size: 12px;
+        z-index: 5;
+    }
+
+
+    /* עיצוב אזור טופס ההתחברות, הכותרות, המרווחים ודמות הפוקימון שמעל הטופס */
+
+    .login-form-section {
+        position: relative;
+        padding: 65px 55px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: white;
+    }
+
+    .login-eevee {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        top: 5px;
+        right: 15px;
+        pointer-events: none;
+        animation: login-floating 5s ease-in-out infinite;
+    }
+
+    .login-welcome-badge {
+        display: inline-block;
+        width: fit-content;
+        background: #fff2c7;
+        color: #a77b0e;
+        border-radius: 20px;
+        padding: 7px 13px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .login-form-section .login-form-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: #142447;
+        margin: 16px 0 8px;
+        letter-spacing: -1px;
+    }
+
+    .login-description {
+        color: #8490a7;
+        font-size: 14px;
+        margin-bottom: 34px;
+    }
+
+    .login-field {
+        margin-bottom: 23px;
+    }
+
+        .login-field .login-field-label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #344363;
+        }
+
+
+        /* עיצוב שדות הקלט למייל ולסיסמה וכפתור ההתחברות, כולל אפקטים בעת בחירה ומעבר עכבר */
+
+        .login-field .login-field-input {
+            display: block;
+            width: 100%;
+            height: 50px;
+            border: 1px solid #e1e6f0;
+            background: #f7f9fd;
+            border-radius: 11px;
+            padding: 0 15px;
+            font-size: 14px;
+            color: #17294b;
+            outline: none;
+            transition: 0.2s;
+        }
+
+            .login-field .login-field-input:focus {
+                border-color: #476ce5;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(71, 108, 229, 0.1);
+            }
+
+            .login-field .login-field-input::placeholder {
+                color: #a5aec0;
+            }
+
+    .login-button {
+        width: 100%;
+        height: 52px;
+        margin-top: 8px;
+        background: #ffcf3e;
+        border: none;
+        border-radius: 11px;
+        color: #172448;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .login-button:hover {
+            background: #f2bd17;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(240, 180, 24, 0.2);
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+
+    /* עיצוב כפתור המעבר לדף הבית, הודעות ההצלחה והשגיאה וקישור לדף ההרשמה */
+
+    .login-continue-button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        margin-top: 12px;
+        background: #4465d9;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 800;
+        transition: 0.2s;
+    }
+
+        .login-continue-button:hover {
+            background: #3452c0;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .login-success {
+        margin-top: 18px;
+        padding: 13px;
+        background: #e1f8e8;
+        color: #16743d;
+        border-radius: 10px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .login-error {
+        margin-top: 18px;
+        padding: 13px;
+        background: #ffeded;
+        color: #c33c3c;
+        border-radius: 10px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .login-register-link {
+        margin-top: 25px;
+        color: #8490a7;
+        text-align: center;
+        font-size: 13px;
+    }
+
+        .login-register-link .login-register-anchor {
+            color: #4465d9;
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+            .login-register-link .login-register-anchor:hover {
+                text-decoration: underline;
+            }
+
+
+    /* עיצוב החלק התחתון של טופס ההתחברות ומיקום תמונות הפוקימון והקלפים ברקע */
+
+    .login-form-footer {
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #eef0f5;
+        text-align: center;
+        color: #8b95aa;
+        font-size: 12px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .login-form-bottom-pokemon {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 65px;
+        pointer-events: none;
+    }
+
+    .bottom-charmander {
+        position: absolute;
+        width: 95px;
+        left: 5px;
+        bottom: -15px;
+        transform: rotate(15deg);
+    }
+
+    .bottom-jigglypuff {
+        position: absolute;
+        width: 95px;
+        right: 5px;
+        bottom: -10px;
+        transform: rotate(-15deg);
+    }
+
+    .login-decoration {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .login-side-card {
+        position: absolute;
+        width: 165px;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+
+    /* קביעת המיקום וזווית הסיבוב של הקלפים ודמויות הפוקימון המופיעות בצדי הדף */
+
+    .upper-left-card {
+        left: -65px;
+        top: 100px;
+        transform: rotate(25deg);
+    }
+
+    .upper-right-card {
+        right: -65px;
+        top: 170px;
+        transform: rotate(-25deg);
+    }
+
+    .lower-left-card {
+        left: -55px;
+        bottom: 65px;
+        transform: rotate(18deg);
+    }
+
+    .lower-right-card {
+        right: -65px;
+        bottom: 240px;
+        transform: rotate(-20deg);
+    }
+
+    .login-side-pokemon {
+        position: absolute;
+        width: 170px;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.15));
+    }
+
+    .login-decoration .squirtle {
+        right: -45px;
+        bottom: 55px;
+        transform: rotate(-15deg);
+    }
+
+    .login-decoration .snorlax {
+        width: 185px;
+        left: -60px;
+        bottom: 0;
+        transform: rotate(12deg);
+    }
+
+    .login-decoration .dragonite {
+        width: 160px;
+        right: -45px;
+        top: 0;
+        transform: rotate(-18deg);
+    }
+
+    .login-extra-pokemon {
+        position: absolute;
+        width: clamp(110px, 10vw, 240px);
+        object-fit: contain;
+        filter: drop-shadow(0 15px 12px rgba(0, 0, 0, 0.15));
+        pointer-events: none;
+        z-index: 1;
+        animation: side-floating 5s ease-in-out infinite;
+    }
+
+
+    /* קביעת המיקום והאנימציות של דמויות הפוקימון הנוספות ושל אוסף הדמויות בתחתית הדף */
+
+    .blastoise {
+        top: 13%;
+        left: calc((100% - 1150px) / 4);
+        animation-delay: 0s;
+    }
+
+    .rayquaza {
+        top: 63%;
+        left: calc((100% - 1150px) / 4);
+        width: clamp(130px, 12vw, 280px);
+        animation-delay: -2s;
+    }
+
+    .venusaur {
+        top: 13%;
+        right: calc((100% - 1150px) / 4);
+        animation: right-floating 5s ease-in-out infinite;
+    }
+
+    .greninja {
+        top: 63%;
+        right: calc((100% - 1150px) / 4);
+        width: clamp(110px, 9vw, 220px);
+        animation: right-floating 4s ease-in-out infinite;
+        animation-delay: -1s;
+    }
+
+    .login-bottom-collection {
+        position: relative;
+        z-index: 1;
+        max-width: 1150px;
+        margin: 40px auto 0;
+        padding: 10px 15px 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        pointer-events: none;
+    }
+
+    .login-collection-pokemon {
+        width: 15%;
+        min-width: 0;
+        object-fit: contain;
+        filter: drop-shadow(0 15px 10px rgba(0, 0, 0, 0.15));
+        animation: login-floating 4s ease-in-out infinite;
+    }
+
+    .vaporeon {
+        animation-delay: 0s;
+    }
+
+    .jolteon {
+        animation-delay: -1s;
+    }
+
+    .flareon {
+        animation-delay: -2s;
+    }
+
+    .sylveon {
+        animation-delay: -2.5s;
+    }
+
+
+    /* יצירת כדורי הפוקימון ברקע באמצעות צורות, צבעים ומסגרות והגדרת המיקום שלהם */
+
+    .login-pokeball {
+        position: absolute;
+        width: 330px;
+        height: 330px;
+        border: 15px solid #172448;
+        border-radius: 50%;
+        opacity: 0.07;
+        background: linear-gradient( to bottom, #ed4545 0%, #ed4545 45%, #172448 45%, #172448 55%, white 55%, white 100% );
+    }
+
+        .login-pokeball::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 15px solid #172448;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    .left-edge-pokeball {
+        top: 250px;
+        left: -130px;
+        transform: rotate(25deg);
+    }
+
+    .bottom-right-pokeball {
+        bottom: -100px;
+        right: -100px;
+        transform: rotate(-25deg);
+    }
+
+    .left-background-pokeball {
+        width: 420px;
+        height: 420px;
+        left: 8%;
+        bottom: 15%;
+        opacity: 0.045;
+        transform: rotate(-35deg);
+        z-index: -1;
+    }
+
+    .right-background-pokeball {
+        width: 380px;
+        height: 380px;
+        right: 8%;
+        top: 12%;
+        opacity: 0.045;
+        transform: rotate(35deg);
+        z-index: -1;
+    }
+
+
+    /* עיצוב הכיתוב התחתון ויצירת אנימציות הגורמות לדמויות הפוקימון לנוע מעלה ומטה */
+
+    .login-footer {
+        text-align: center;
+        color: #99a4b9;
+        font-size: 12px;
+        margin-top: 35px;
+        position: relative;
+        z-index: 2;
+    }
+
+    @@keyframes login-floating {
+
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-12px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes side-floating {
+
+        0% {
+            transform: translate(-50%, 0);
+        }
+
+        50% {
+            transform: translate(-50%, -18px);
+        }
+
+        100% {
+            transform: translate(-50%, 0);
+        }
+    }
+
+    @@keyframes right-floating {
+
+        0% {
+            transform: translate(50%, 0);
+        }
+
+        50% {
+            transform: translate(50%, -18px);
+        }
+
+        100% {
+            transform: translate(50%, 0);
+        }
+    }
+
+
+    /* התאמת העיצוב למסכים קטנים יותר באמצעות הסתרת קישוטים ושינוי גדלים ומרווחים */
+
+    @@media (max-width: 1550px) {
+
+        .login-extra-pokemon {
+            display: none;
+        }
+
+        .left-background-pokeball,
+        .right-background-pokeball {
+            display: none;
+        }
+    }
+
+    @@media (max-width: 1000px) {
+
+        .login-page {
+            padding: 25px 40px;
+        }
+
+        .login-decoration {
+            display: none;
+        }
+
+        .login-showcase {
+            padding: 30px;
+        }
+
+        .login-form-section {
+            padding: 45px 30px;
+        }
+
+        .login-showcase .login-showcase-title {
+            font-size: 33px;
+        }
+
+        .bottom-charmander,
+        .bottom-jigglypuff {
+            width: 65px;
+        }
+
+        .login-eevee {
+            width: 85px;
+            height: 85px;
+        }
+    }
+
+
+    /* התאמת הדף לטלפונים ניידים באמצעות הצגת שני חלקי הדף אחד מתחת לשני ושינוי גודל התמונות */
+
+    @@media (max-width: 750px) {
+
+        .login-page {
+            padding: 15px;
+        }
+
+        .login-container {
+            grid-template-columns: 1fr;
+        }
+
+        .login-showcase {
+            padding: 30px;
+        }
+
+        .login-form-section {
+            padding: 65px 30px 40px;
+        }
+
+        .login-pokemon-scene {
+            height: 210px;
+        }
+
+            .login-pokemon-scene .login-scene-pokemon {
+                max-height: 190px;
+            }
+
+        .login-mew {
+            max-height: 80px !important;
+        }
+
+        .login-page .login-header-note {
+            display: none;
+        }
+
+        .login-brand {
+            font-size: 18px;
+        }
+
+        .login-eevee {
+            width: 85px;
+            height: 85px;
+        }
+
+        .login-bottom-collection {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .login-collection-pokemon {
+            width: 28%;
+        }
+    }
+
+
+    /* ביטול האנימציות עבור משתמשים שהגדירו בהגדרות המכשיר העדפה להפחתת תנועה */
+
+    @@media (prefers-reduced-motion: reduce) {
+
+        .login-pikachu,
+        .login-charizard,
+        .login-mewtwo,
+        .login-mew,
+        .login-eevee,
+        .login-collection-pokemon,
+        .login-extra-pokemon {
+            animation: none;
+        }
+
+        .blastoise,
+        .rayquaza {
+            transform: translateX(-50%);
+        }
+
+        .venusaur,
+        .greninja {
+            transform: translateX(50%);
+        }
+    }
+</style>
