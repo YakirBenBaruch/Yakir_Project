@@ -1,5 +1,5 @@
 ﻿@page "/"
-@page "/Login"
+
 @using Yakir_Project
 @using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @inject ProtectedSessionStorage LOGIN
@@ -45,8 +45,11 @@
     <header class="login-header">
 
         <div class="login-brand">
+
             <span class="login-lightning-icon">⚡</span>
+
             Yad2 <span class="login-brand-title">Pokémon Card</span>
+
         </div>
 
         <span class="login-header-note">
@@ -106,6 +109,8 @@
                 Enter your details to continue.
             </p>
 
+            @* הפעלת פעולת ההתחברות בעת שליחת הטופס ללא טעינה מחדש של הדף *@
+
             <form @onsubmit="HandleLogin"
                   @onsubmit:preventDefault="true">
 
@@ -114,6 +119,8 @@
                     <label class="login-field-label">
                         Email Address
                     </label>
+
+                    @* קישור כתובת המייל שהוזנה לתכונה המתאימה בעצם customer *@
 
                     <input class="login-field-input"
                            type="text"
@@ -130,6 +137,8 @@
                         Password
                     </label>
 
+                    @* קישור הסיסמה שהוזנה לתכונה המתאימה בעצם customer *@
+
                     <input class="login-field-input"
                            type="password"
                            @bind="customer.customerPassword"
@@ -138,6 +147,8 @@
                            required />
 
                 </div>
+
+                @* חסימת כפתור ההתחברות בזמן ביצוע הפעולה כדי למנוע לחיצות חוזרות *@
 
                 <button class="login-button"
                         type="submit"
@@ -155,6 +166,8 @@
                 </button>
 
             </form>
+
+            @* הצגת הודעת הצלחה או שגיאה בהתאם לתוצאת ההתחברות *@
 
             @if (statusMessage != "")
             {
@@ -176,6 +189,8 @@
                     </div>
                 }
             }
+
+            @* מעבר לדף ההרשמה עבור משתמש שאין לו חשבון *@
 
             <div class="login-register-link">
 
@@ -223,11 +238,14 @@
 
 @code
 {
+
     private Customer customer = new Customer();
 
     private bool isSubmitting = false;
     private bool isSuccess = false;
     private string statusMessage = "";
+
+    // פעולה אסינכרונית האחראית על תהליך ההתחברות לאתר
 
     private async Task HandleLogin()
     {
@@ -241,8 +259,7 @@
         {
             await LOGIN.SetAsync("name", customer.customerName);
 
-            statusMessage = "Login completed successfully! Welcome "
-                            + customer.customerName + "!";
+            statusMessage = "Login completed successfully! Welcome " + customer.customerName + "!";
         }
         else
         {
@@ -254,6 +271,8 @@
 }
 
 <style>
+
+    /* עיצוב כללי של הדף, הרקע, הגופנים והכותרת העליונה של האתר */
 
     .login-page * {
         box-sizing: border-box;
@@ -304,6 +323,9 @@
         font-size: 13px;
         color: #7c879e;
     }
+
+
+    /* חלוקת הדף לשני חלקים ועיצוב אזור התצוגה השמאלי באמצעות רקע, צבעים וכותרות */
 
     .login-container {
         max-width: 1150px;
@@ -369,6 +391,9 @@
         line-height: 1.8;
     }
 
+
+    /* הגדרת המיקום, הגודל ואנימציית הריחוף של דמויות הפוקימון בחלק השמאלי */
+
     .login-pokemon-scene {
         position: relative;
         height: 310px;
@@ -428,6 +453,9 @@
         z-index: 5;
     }
 
+
+    /* עיצוב אזור טופס ההתחברות, הכותרות, המרווחים ודמות הפוקימון שמעל הטופס */
+
     .login-form-section {
         position: relative;
         padding: 65px 55px;
@@ -486,6 +514,9 @@
             color: #344363;
         }
 
+
+        /* עיצוב שדות הקלט למייל ולסיסמה וכפתור ההתחברות, כולל אפקטים בעת בחירה ומעבר עכבר */
+
         .login-field .login-field-input {
             display: block;
             width: 100%;
@@ -535,6 +566,9 @@
             cursor: wait;
             transform: none;
         }
+
+
+    /* עיצוב כפתור המעבר לדף הבית, הודעות ההצלחה והשגיאה וקישור לדף ההרשמה */
 
     .login-continue-button {
         display: block;
@@ -595,6 +629,9 @@
                 text-decoration: underline;
             }
 
+
+    /* עיצוב החלק התחתון של טופס ההתחברות ומיקום תמונות הפוקימון והקלפים ברקע */
+
     .login-form-footer {
         margin-top: 30px;
         padding-top: 22px;
@@ -645,6 +682,9 @@
         border-radius: 12px;
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
+
+
+    /* קביעת המיקום וזווית הסיבוב של הקלפים ודמויות הפוקימון המופיעות בצדי הדף */
 
     .upper-left-card {
         left: -65px;
@@ -706,6 +746,9 @@
         z-index: 1;
         animation: side-floating 5s ease-in-out infinite;
     }
+
+
+    /* קביעת המיקום והאנימציות של דמויות הפוקימון הנוספות ושל אוסף הדמויות בתחתית הדף */
 
     .blastoise {
         top: 13%;
@@ -771,6 +814,9 @@
         animation-delay: -2.5s;
     }
 
+
+    /* יצירת כדורי הפוקימון ברקע באמצעות צורות, צבעים ומסגרות והגדרת המיקום שלהם */
+
     .login-pokeball {
         position: absolute;
         width: 330px;
@@ -826,6 +872,9 @@
         z-index: -1;
     }
 
+
+    /* עיצוב הכיתוב התחתון ויצירת אנימציות הגורמות לדמויות הפוקימון לנוע מעלה ומטה */
+
     .login-footer {
         text-align: center;
         color: #99a4b9;
@@ -880,6 +929,9 @@
         }
     }
 
+
+    /* התאמת העיצוב למסכים קטנים יותר באמצעות הסתרת קישוטים ושינוי גדלים ומרווחים */
+
     @@media (max-width: 1550px) {
 
         .login-extra-pokemon {
@@ -924,6 +976,9 @@
             height: 85px;
         }
     }
+
+
+    /* התאמת הדף לטלפונים ניידים באמצעות הצגת שני חלקי הדף אחד מתחת לשני ושינוי גודל התמונות */
 
     @@media (max-width: 750px) {
 
@@ -977,6 +1032,9 @@
             width: 28%;
         }
     }
+
+
+    /* ביטול האנימציות עבור משתמשים שהגדירו בהגדרות המכשיר העדפה להפחתת תנועה */
 
     @@media (prefers-reduced-motion: reduce) {
 

@@ -1,0 +1,819 @@
+﻿@page "/Update"
+@using Yakir_Project
+@inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
+
+<PageTitle>Update Account - Yad2 Pokémon Card</PageTitle>
+
+<div class="update-user-page">
+
+    <div class="update-page-decoration">
+
+        <img class="update-floating-card update-left-card"
+             src="https://images.pokemontcg.io/base1/58.png" />
+
+        <img class="update-floating-card update-right-card"
+             src="https://images.pokemontcg.io/base1/4.png" />
+
+        <img class="update-background-pokemon update-pikachu"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" />
+
+        <img class="update-background-pokemon update-blastoise"
+             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png" />
+
+        <div class="update-pokeball update-left-ball"></div>
+
+        <div class="update-pokeball update-right-ball"></div>
+
+    </div>
+
+    <header class="update-header">
+
+        <div class="update-brand">
+
+            <span class="update-brand-icon">⚡</span>
+
+            Yad2 <span class="update-brand-title">Pokémon Card</span>
+
+        </div>
+
+        <span class="update-header-note">
+            The Collector's Marketplace
+        </span>
+
+    </header>
+
+    <main class="update-layout">
+
+        <section class="update-showcase">
+
+            <div class="update-tag">
+                MANAGE • UPDATE • COLLECT
+            </div>
+
+            <h1>
+                Upgrade your
+                <span>Trainer Profile!</span>
+            </h1>
+
+            <p>
+                Keep your account information up to date
+                and continue your Pokémon journey.
+            </p>
+
+            <div class="update-pokemon-scene">
+
+                <img class="update-scene-charizard"
+                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" />
+
+                <img class="update-scene-eevee"
+                     src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" />
+
+            </div>
+
+            <div class="update-showcase-footer">
+                ✦ Your account &nbsp; ✦ Your collection
+            </div>
+
+        </section>
+
+        <section class="update-form-section">
+
+            <div class="update-icon">✎</div>
+
+            <div class="update-welcome-badge">
+                ACCOUNT SETTINGS
+            </div>
+
+            <h2 class="update-form-title">
+                Update your account
+            </h2>
+
+            <p class="update-form-description">
+                Enter your current account details and your new information.
+            </p>
+
+            <form @onsubmit="HandleUpdate"
+                  @onsubmit:preventDefault="true">
+
+                @* קליטת מספר הזיהוי של המשתמש שאותו מעוניינים לעדכן *@
+
+                <div class="update-field">
+
+                    <label>Customer ID</label>
+
+                    <input type="number"
+                           @bind="customer.customerId"
+                           placeholder="Enter your ID"
+                           min="1"
+                           required />
+
+                </div>
+
+                @* קליטת פרטי ההתחברות הנוכחיים לצורך אימות המשתמש לפני העדכון *@
+
+                <div class="update-field">
+
+                    <label>Current Email</label>
+
+                    <input type="email"
+                           @bind="currentEmail"
+                           placeholder="Enter your current email"
+                           required />
+
+                </div>
+
+                <div class="update-field">
+
+                    <label>Current Password</label>
+
+                    <input type="password"
+                           @bind="currentPassword"
+                           placeholder="Enter your current password"
+                           required />
+
+                </div>
+
+                <div class="update-form-divider"></div>
+
+                @* שמירת הפרטים החדשים בתכונות של העצם customer באמצעות bind *@
+
+                <div class="update-field">
+
+                    <label>New Username</label>
+
+                    <input type="text"
+                           @bind="customer.customerName"
+                           placeholder="Enter your new name"
+                           required />
+
+                </div>
+
+                <div class="update-field">
+
+                    <label>New Email Address</label>
+
+                    <input type="email"
+                           @bind="customer.customerEmail"
+                           placeholder="Enter your new email"
+                           required />
+
+                </div>
+
+                <div class="update-field">
+
+                    <label>New Password</label>
+
+                    <input type="password"
+                           @bind="customer.customerPassword"
+                           placeholder="Enter your new password"
+                           required />
+
+                </div>
+
+                <button class="update-submit-button"
+                        type="submit"
+                        disabled="@isSubmitting">
+
+                    @if (isSubmitting == true)
+                    {
+                        <span>Updating account...</span>
+                    }
+                    else
+                    {
+                        <span>Update Account</span>
+                    }
+
+                </button>
+
+            </form>
+
+            @* הצגת הודעה בהתאם לתוצאה של פעולת העדכון *@
+
+            @if (statusMessage != "")
+            {
+                if (isSuccess == true)
+                {
+                    <div class="update-success-message">
+                        @statusMessage
+                    </div>
+                }
+                else
+                {
+                    <div class="update-error-message">
+                        @statusMessage
+                    </div>
+                }
+            }
+
+            <button class="update-back-button"
+                    @onclick="BackToHome">
+
+                ← Back to Home Page
+
+            </button>
+
+            <div class="update-form-footer">
+                ⚡ Catch them all. Collect them all.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="update-page-footer">
+
+        © 2026 Yad2 Pokémon Card. Made for collectors.
+
+    </footer>
+
+</div>
+
+@code
+{
+
+    private Customer customer = new Customer();
+
+    private string currentEmail = "";
+    private string currentPassword = "";
+
+    private bool isSubmitting = false;
+    private bool isSuccess = false;
+    private string statusMessage = "";
+
+    private async Task HandleUpdate()
+    {
+
+        isSubmitting = true;
+        isSuccess = false;
+        statusMessage = "";
+
+        Customer checkCustomer = new Customer();
+
+        checkCustomer.customerEmail = currentEmail;
+        checkCustomer.customerPassword = currentPassword;
+
+        bool check = await checkCustomer.SELECT();
+
+        if (check == true &&
+            checkCustomer.customerId == customer.customerId)
+        {
+            await customer.UPDATE();
+
+            statusMessage = customer.msg;
+
+            if (customer.msg == "Customer Updated Successfully")
+            {
+                isSuccess = true;
+            }
+        }
+        else
+        {
+            statusMessage = "Incorrect ID, email or password";
+        }
+
+        isSubmitting = false;
+    }
+
+    // מעבר לדף הבית באמצעות NavigationManager.
+
+    private void BackToHome()
+    {
+        navigationManager.NavigateTo("/HomePage");
+    }
+}
+
+<style>
+
+    /* עיצוב כללי של הדף, הרקע, הגופנים והכותרת העליונה של האתר */
+
+    .update-user-page * {
+        box-sizing: border-box;
+    }
+
+    .update-user-page {
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 25px 110px;
+        background: radial-gradient(circle at center, #ffffff, #e0e7f8);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #162345;
+    }
+
+    .update-header {
+        max-width: 1150px;
+        margin: auto;
+        padding: 10px 0 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        z-index: 2;
+    }
+
+    .update-brand {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 23px;
+        font-weight: 800;
+        color: #14264d;
+    }
+
+    .update-brand-title {
+        color: #4465d9;
+    }
+
+    .update-brand-icon {
+        background: #ffcf3e;
+        padding: 10px;
+        border-radius: 13px;
+    }
+
+    .update-header-note {
+        font-size: 13px;
+        color: #7c879e;
+    }
+
+    .update-layout {
+        max-width: 1150px;
+        margin: 20px auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+        z-index: 2;
+        border-radius: 28px;
+        box-shadow: 0 20px 50px rgba(20, 38, 77, 0.18);
+    }
+
+
+    /* עיצוב החלק השמאלי של הדף, הכולל רקע כחול כהה, כותרות ותיאור */
+
+    .update-showcase {
+        position: relative;
+        overflow: hidden;
+        min-height: 780px;
+        padding: 45px;
+        border-radius: 28px 0 0 28px;
+        background: linear-gradient(145deg, #12295e, #0a1535);
+        color: white;
+    }
+
+    .update-tag {
+        display: inline-block;
+        padding: 10px 16px;
+        background: rgba(255, 207, 62, 0.13);
+        color: #ffcf3e;
+        border-radius: 25px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .update-showcase h1 {
+        font-size: 43px;
+        line-height: 1.3;
+        margin-top: 25px;
+        margin-bottom: 18px;
+        font-weight: 800;
+    }
+
+        .update-showcase h1 span {
+            display: block;
+            color: #ffcf3e;
+        }
+
+    .update-showcase p {
+        color: #b6c5e5;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .update-showcase-footer {
+        position: absolute;
+        bottom: 25px;
+        left: 45px;
+        color: #ffcf3e;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .update-pokemon-scene {
+        position: absolute;
+        bottom: 90px;
+        left: 0;
+        width: 100%;
+        height: 380px;
+        pointer-events: none;
+    }
+
+
+    /* מיקום דמויות הפוקימון, הוספת אנימציית ריחוף ועיצוב אזור הטופס */
+
+    .update-scene-charizard {
+        position: absolute;
+        width: 330px;
+        bottom: 15px;
+        right: 5px;
+        animation: update-floating 5s ease-in-out infinite;
+        filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.25));
+    }
+
+    .update-scene-eevee {
+        position: absolute;
+        width: 180px;
+        bottom: 0;
+        left: 15px;
+        animation: update-floating 4s ease-in-out infinite;
+        filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.2));
+    }
+
+    .update-form-section {
+        position: relative;
+        background: white;
+        border-radius: 0 28px 28px 0;
+        padding: 40px;
+    }
+
+    .update-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(#438bc9, #28679e);
+        color: white;
+        font-size: 30px;
+        font-weight: 800;
+        border-radius: 13px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 0 #245581;
+    }
+
+    .update-welcome-badge {
+        display: inline-block;
+        background: #fff3c4;
+        color: #997000;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .update-form-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: #14264d;
+        margin: 15px 0 8px;
+    }
+
+
+    /* עיצוב שדות הקלט, התוויות וההפרדה בין הפרטים הנוכחיים לפרטים החדשים */
+
+    .update-form-description {
+        font-size: 14px;
+        color: #8490a7;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .update-field {
+        margin-bottom: 17px;
+    }
+
+        .update-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #14264d;
+            margin-bottom: 7px;
+        }
+
+        .update-field input {
+            width: 100%;
+            height: 45px;
+            padding: 0 13px;
+            border: 1px solid #d9e0ef;
+            border-radius: 10px;
+            background: #f7f9fd;
+            color: #162345;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+            .update-field input::placeholder {
+                color: #a0aabd;
+            }
+
+            .update-field input:focus {
+                border-color: #4465d9;
+                background: white;
+                box-shadow: 0 0 0 3px rgba(68, 101, 217, 0.12);
+            }
+
+    .update-form-divider {
+        height: 1px;
+        background: #dce3f0;
+        margin: 25px 0;
+    }
+
+    .update-submit-button {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 8px;
+        border: none;
+        border-radius: 11px;
+        background: linear-gradient(to bottom, #ffd94e, #ffbf21);
+        color: #14264d;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 5px 0 #d5a016;
+        transition: 0.2s;
+    }
+
+
+        /* עיצוב כפתורי העדכון והחזרה לדף הבית, כולל אפקטים במעבר עכבר ובלחיצה */
+
+        .update-submit-button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.06);
+        }
+
+        .update-submit-button:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        .update-submit-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+
+    .update-back-button {
+        width: 100%;
+        height: 44px;
+        margin-top: 22px;
+        border: 1px solid #d9e0ef;
+        border-radius: 10px;
+        background: #f1f5ff;
+        color: #4465d9;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .update-back-button:hover {
+            background: #e1e9ff;
+            transform: translateY(-2px);
+        }
+
+    .update-success-message {
+        margin-top: 20px;
+        padding: 13px;
+        background: #e7f8e9;
+        border: 1px solid #9ed2a5;
+        border-radius: 10px;
+        color: #287c38;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .update-error-message {
+        margin-top: 20px;
+        padding: 13px;
+        background: #fff0f0;
+        border: 1px solid #f0aaaa;
+        border-radius: 10px;
+        color: #b83232;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* עיצוב החלק התחתון של הדף והוספת קלפים ודמויות פוקימון בצדי המסך */
+
+    .update-form-footer {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 12px;
+        color: #8490a7;
+    }
+
+    .update-page-footer {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-top: 40px;
+        padding-bottom: 15px;
+        color: #8490a7;
+        font-size: 12px;
+    }
+
+    .update-page-decoration {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .update-floating-card {
+        position: absolute;
+        width: 160px;
+        border-radius: 10px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
+    }
+
+    .update-left-card {
+        top: 140px;
+        left: -55px;
+        transform: rotate(25deg);
+    }
+
+    .update-right-card {
+        bottom: 100px;
+        right: -55px;
+        transform: rotate(-25deg);
+    }
+
+    .update-background-pokemon {
+        position: absolute;
+        width: 170px;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.15));
+    }
+
+    .update-pikachu {
+        bottom: 80px;
+        left: -50px;
+        transform: rotate(20deg);
+    }
+
+    .update-blastoise {
+        top: 120px;
+        right: -60px;
+        transform: rotate(-15deg);
+    }
+
+
+    /* יצירת כדורי פוקימון ברקע באמצעות CSS והגדרת אנימציית ריחוף לדמויות */
+
+    .update-pokeball {
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        border: 18px solid #172448;
+        border-radius: 50%;
+        opacity: 0.07;
+        background: linear-gradient( to bottom, #ed4545 0%, #ed4545 45%, #172448 45%, #172448 55%, white 55%, white 100% );
+    }
+
+        .update-pokeball::after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border: 18px solid #172448;
+            border-radius: 50%;
+            background: white;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+    .update-left-ball {
+        top: 350px;
+        left: -180px;
+        transform: rotate(-25deg);
+    }
+
+    .update-right-ball {
+        bottom: 0;
+        right: -180px;
+        transform: rotate(25deg);
+    }
+
+    @@keyframes update-floating {
+
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+
+    /* התאמת העיצוב למסכים קטנים, לטאבלטים ולטלפונים ניידים */
+
+    @@media (max-width: 1200px) {
+
+        .update-user-page {
+            padding: 25px 60px;
+        }
+
+        .update-floating-card {
+            width: 110px;
+        }
+
+        .update-background-pokemon {
+            width: 120px;
+        }
+    }
+
+    @@media (max-width: 900px) {
+
+        .update-user-page {
+            padding: 25px;
+        }
+
+        .update-page-decoration {
+            display: none;
+        }
+
+        .update-showcase {
+            padding: 30px;
+        }
+
+            .update-showcase h1 {
+                font-size: 34px;
+            }
+
+        .update-scene-charizard {
+            width: 240px;
+        }
+
+        .update-scene-eevee {
+            width: 140px;
+        }
+
+        .update-form-section {
+            padding: 30px;
+        }
+    }
+
+    @@media (max-width: 700px) {
+
+        .update-user-page {
+            padding: 15px;
+        }
+
+        .update-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .update-showcase {
+            min-height: 450px;
+            border-radius: 28px 28px 0 0;
+        }
+
+        .update-form-section {
+            border-radius: 0 0 28px 28px;
+            padding: 25px;
+        }
+
+        .update-pokemon-scene {
+            height: 200px;
+            bottom: 50px;
+        }
+
+        .update-header-note {
+            display: none;
+        }
+
+        .update-brand {
+            font-size: 18px;
+        }
+
+        .update-scene-charizard {
+            width: 200px;
+        }
+
+        .update-scene-eevee {
+            width: 120px;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+
+        .update-scene-charizard,
+        .update-scene-eevee {
+            animation: none;
+        }
+    }
+</style>
